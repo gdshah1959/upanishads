@@ -1,0 +1,1228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Understanding the Upanishads</title>
+<meta name="claude:search" content="An interactive study guide to the twelve principal Upanishads, with each text's story, key teachings and verses in Sanskrit, transliteration and English. Readers can compare Advaita, Vishishtadvaita and Dvaita readings, explore concepts such as Atman, Turiya, maya and the ego, and see an honest comparison of Upanishadic ideas with modern science. Includes a verse finder for questions and feelings, a glossary and a list of sources. A Vedanta reference app and scripture explorer.">
+<style>
+:root{
+  --bg:#faf6ee; --panel:#ffffff; --ink:#1f2340; --muted:#5b5f7a; --line:#e6dfcf;
+  --saffron:#c8641e; --saffron-soft:#fbe9d9; --indigo:#2d3470; --indigo-soft:#e8eaf6;
+  --green:#2f7d4f; --green-soft:#e3f3e9; --amber:#a26a00; --amber-soft:#fdf1d6; --red:#a83232; --red-soft:#fbe4e4;
+  --serif: Georgia, "Iowan Old Style", "Palatino Linotype", serif;
+  --sans: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+  --deva: "Noto Serif Devanagari","Nirmala UI","Mangal","Kohinoor Devanagari",serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:var(--sans);font-size:16px;line-height:1.6;color:var(--ink);background:var(--bg)}
+a{color:var(--indigo)}
+header.top{background:var(--indigo);color:#fff;padding:14px 22px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+header.top .om{font-family:var(--deva);font-size:34px;line-height:1;color:#ffd7ae}
+header.top h1{font-family:var(--serif);font-weight:normal;font-size:24px;margin:0}
+header.top .sub{font-size:14px;opacity:.85}
+.layout{display:flex;min-height:calc(100vh - 66px)}
+nav.side{width:230px;flex-shrink:0;background:#f3ecdd;border-right:1px solid var(--line);padding:16px 10px}
+nav.side a{display:block;padding:9px 12px;border-radius:8px;text-decoration:none;color:var(--ink);font-size:15px;margin-bottom:2px}
+nav.side a:hover{background:#ebe1cc}
+nav.side a.active{background:var(--indigo);color:#fff}
+nav.side .grp{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:16px 12px 6px}
+main{flex:1;padding:26px 34px 60px;max-width:1060px}
+h2{font-family:var(--serif);font-weight:normal;font-size:30px;margin:0 0 6px;color:var(--indigo)}
+h3{font-family:var(--serif);font-weight:normal;font-size:22px;margin:26px 0 8px;color:var(--indigo)}
+h4{font-size:15px;margin:16px 0 6px;text-transform:uppercase;letter-spacing:.06em;color:var(--saffron)}
+.lede{font-size:18px;color:var(--muted);margin:0 0 20px;font-family:var(--serif)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px 18px 16px;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+.card.click{cursor:pointer;transition:transform .12s, box-shadow .12s}
+.card.click:hover{transform:translateY(-2px);box-shadow:0 4px 14px rgba(45,52,112,.12)}
+.card h3{margin-top:0}
+.pill{display:inline-block;font-size:13px;padding:2px 10px;border-radius:99px;background:var(--indigo-soft);color:var(--indigo);margin:0 6px 6px 0}
+.pill.saf{background:var(--saffron-soft);color:var(--saffron)}
+.pill.soon{background:#eee;color:#777}
+.verse{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--saffron);border-radius:10px;padding:16px 18px;margin:14px 0}
+.verse .ref{font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.verse .sa{font-family:var(--deva);font-size:21px;line-height:1.8;margin:8px 0 4px;color:#3a2a12}
+.verse .tr{font-style:italic;color:var(--muted);font-size:15px;margin-bottom:8px}
+.verse .en{font-family:var(--serif);font-size:18px}
+.verse .note{margin-top:10px;font-size:15px}
+.toggle{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.toggle button{font:inherit;font-size:14px;border:1px solid var(--line);background:#fbf8f2;color:var(--ink);padding:5px 12px;border-radius:99px;cursor:pointer}
+.toggle button.on{background:var(--indigo);color:#fff;border-color:var(--indigo)}
+.reading{margin-top:10px;background:var(--indigo-soft);border-radius:8px;padding:10px 14px;font-size:15px}
+.crosslink{margin-top:10px;font-size:15px;background:var(--saffron-soft);border-radius:8px;padding:8px 12px}
+.story{background:#fffdf8;border:1px dashed #d9c9a8;border-radius:10px;padding:14px 18px;font-family:var(--serif);font-size:17px}
+.btn{font:inherit;font-size:15px;background:var(--indigo);color:#fff;border:none;padding:8px 16px;border-radius:8px;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--indigo);border:1px solid var(--indigo)}
+.back{font-size:15px;margin-bottom:12px;display:inline-block;cursor:pointer;color:var(--indigo)}
+table.mv{width:100%;border-collapse:collapse;background:#fff;border-radius:10px;overflow:hidden}
+table.mv th,table.mv td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;font-size:15px}
+table.mv th{background:#f3ecdd;font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.deva{font-family:var(--deva);font-size:20px}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:3px 10px;border-radius:6px}
+.tag.g{background:var(--green-soft);color:var(--green)}
+.tag.m{background:var(--amber-soft);color:var(--amber)}
+.tag.x{background:var(--red-soft);color:var(--red)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.cols > div{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.cols h4{margin-top:0}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 16px}
+.ask{display:flex;gap:10px;margin:10px 0 18px}
+.ask input{flex:1;font:inherit;font-size:17px;padding:11px 14px;border:1px solid #cfc4ad;border-radius:10px;background:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.chips button{font:inherit;font-size:14px;background:#fff;border:1px solid var(--line);border-radius:99px;padding:5px 12px;cursor:pointer}
+.chips button:hover{background:var(--saffron-soft)}
+.states{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}
+.state{background:#fff;border:2px solid var(--line);border-radius:12px;padding:12px;cursor:pointer;text-align:center}
+.state.on{border-color:var(--saffron);background:var(--saffron-soft)}
+.state .big{font-family:var(--deva);font-size:28px;color:var(--saffron)}
+.state .nm{font-weight:600}
+.state .sm{font-size:13px;color:var(--muted)}
+.statebox{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.chariot{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:12px 0}
+.chariot .part{background:#fff;border:2px solid var(--line);border-radius:10px;padding:10px;text-align:center;cursor:pointer;font-size:14px}
+.chariot .part.on{border-color:var(--indigo);background:var(--indigo-soft)}
+.chariot .part b{display:block;font-size:15px}
+.koshas{display:flex;flex-direction:column;align-items:center;margin:14px 0}
+.kosha{border:2px solid var(--saffron);border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background .15s}
+.kosha:hover{background:rgba(200,100,30,.06)}
+.kosha.on{background:rgba(200,100,30,.12)}
+.kosha-label{font-size:13px}
+.path ol{margin:6px 0 0 18px;padding:0}
+.path li{margin-bottom:6px}
+.foot{margin-top:40px;font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px}
+.gl dt{font-weight:600;margin-top:12px}
+.gl dt .deva{font-size:17px;margin-left:6px;color:var(--saffron)}
+.gl dd{margin:2px 0 0 0;color:#333}
+@media (max-width:820px){
+  .layout{flex-direction:column}
+  nav.side{width:auto;display:flex;flex-wrap:wrap;gap:4px;border-right:none;border-bottom:1px solid var(--line)}
+  nav.side .grp{display:none}
+  main{padding:18px}
+  .cols{grid-template-columns:1fr}
+  .states{grid-template-columns:1fr 1fr}
+  .chariot{grid-template-columns:1fr 1fr}
+  main{min-width:0;width:100%}
+  .verse,.story,.card{overflow-wrap:anywhere}
+  table.mv,table.mv tbody,table.mv tr,table.mv td{display:block;width:100%}
+  table.mv tr:first-child{display:none}
+  table.mv tr{border-bottom:2px solid var(--line);padding:8px 0}
+  table.mv td{border-bottom:none;padding:5px 12px}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="om">ॐ</div>
+  <div>
+    <h1>Understanding the Upanishads</h1>
+    <div class="sub">The core texts, their teachings, the Advaita reading, and an honest bridge to science</div>
+  </div>
+</header>
+<div class="layout">
+  <nav class="side" id="nav"></nav>
+  <main id="view"></main>
+</div>
+
+<script>
+/* =====================================================================
+   DATA MODEL
+   Text -> Section -> Verse -> concept tags + emotion tags.
+   Designed to match the "Ask the Gita" app so both can share one schema
+   and cross-link (see verse.gita).
+   Translations are original renderings written for this app.
+   ===================================================================== */
+
+const UPANISHADS = [
+ {id:"isha", name:"Isha", veda:"Shukla Yajur Veda", size:"18 verses", built:true,
+  oneLine:"The Lord pervades everything; live fully by letting go of the urge to possess.",
+  setting:"No dialogue. Isha is the final chapter (40) of the Vajasaneyi Samhita, which makes it unusual: it sits inside the Vedic hymns rather than in a later forest-text. It is placed first in the traditional order of the principal Upanishads.",
+  story:"There is no teacher-student scene here. Instead, eighteen dense verses move in a sequence: from how to see the world (as pervaded by the Lord), to how to act in it (work without clinging), to the vision of oneness that ends grief, and finally to a prayer at the moment of death asking the sun to draw aside its golden lid so the truth can be seen. Gandhi is often quoted as saying that if only the first verse survived, the whole of Hindu thought could be rebuilt from it.",
+  shanti:"isha-shanti",
+  teaching:["Everything is pervaded by, and belongs to, the Lord; ownership is a borrowed idea.","Enjoyment comes through renunciation, not accumulation: the grip is what spoils the gift.","Action is compatible with freedom when it is done without clinging (verse 2), an idea the Gita later develops as karma yoga.","Seeing the Self in all beings and all beings in the Self removes both aversion and grief (verses 6 and 7).","Knowledge and action, the manifest and unmanifest, must be held together; one-sided pursuit leads into darkness (verses 9 to 14)."],
+  verses:["isha-1","isha-2","isha-6","isha-7","isha-15"],
+  concepts:["purnam","atman-brahman","ego"]},
+ {id:"kena", name:"Kena", veda:"Sama Veda", size:"4 sections, 35 verses", built:true,
+  oneLine:"\"By whom?\" The power behind seeing, hearing and thinking cannot itself be seen or thought.",
+  setting:"Part of the Jaiminiya (Talavakara) Brahmana of the Sama Veda, which is why it is also called the Talavakara Upanishad. The first two sections are in verse, the last two in prose. Shankara valued it enough to write two separate commentaries on it.",
+  story:"The verse half opens with a student's question: sent by whom does the mind go out? Who yokes the eye and the ear? The teacher answers that the power behind the senses cannot be grasped by them. The prose half tells a story. The gods win a victory over the demons, though it was really Brahman who won it for them, and they grow proud. Brahman appears before them as a mysterious spirit (yaksha), and they send Agni, the god of fire, to find out who it is. The spirit sets down a single blade of grass and says, \"Burn this.\" Agni, who boasts he can burn anything on earth, cannot even singe it. Vayu, the wind god, who boasts he can carry off anything, cannot move it. When Indra, king of the gods, approaches, the spirit vanishes, and in its place stands Uma, daughter of the Himalaya, who tells him: that was Brahman, and the victory was Brahman's. The story makes the same point as the verses: fire, wind and mind all work by a power that is not their own.",
+  shanti:"sama-shanti",
+  teaching:["The Self is the ear of the ear, the mind of the mind, the speech of speech: the power by which each faculty works (1.2).","Brahman is not what speech expresses but that by which speech is expressed; not what the mind thinks but that by which the mind thinks (1.5 to 1.9).","Brahman is never the thing people worship as an object; it is the subject, which can never become an object.","A paradox of knowing: those who think they have grasped it have not, and those who see it cannot be grasped as an object understand (2.3).","Even the gods' powers are borrowed; pride in one's abilities forgets their source (sections 3 and 4)."],
+  verses:["kena-1-1","kena-1-2","kena-1-5","kena-1-6","kena-2-3"],
+  concepts:["neti-neti","atman-brahman","ego"]},
+ {id:"katha", name:"Katha", veda:"Krishna Yajur Veda", size:"2 chapters, 6 sections, 119 verses", built:true,
+  oneLine:"A boy goes to Death and asks what happens after we die. Death answers with the teaching of the deathless Self.",
+  setting:"Dialogue between the boy Nachiketa and Yama, the lord of death.",
+  story:"Nachiketa's father, Vajashravas, is performing a sacrifice in which he is meant to give away all his wealth, but he gives away old, dry cows that can no longer give milk. The boy, troubled by this hollow generosity, keeps asking, \"To whom will you give me?\" Irritated, his father snaps, \"To Death!\" Nachiketa takes him at his word and goes to Yama's house. Yama is away, and the boy waits three nights without food. To make amends for neglecting a guest, Yama grants him three boons. The first: that his father be at peace with him. The second: knowledge of a sacred fire ritual. The third: \"When a person dies, some say he exists and some say he does not. Teach me this.\" Yama tries to talk him out of it, offering long life, wealth, kingdoms and pleasures instead. Nachiketa refuses every one (\"these last only until tomorrow\"), and his refusal is what qualifies him to receive the teaching. The rest of the Upanishad is Yama's answer.",
+  shanti:"katha-shanti",
+  teaching:["Every choice is between the good (shreyas) and the merely pleasant (preyas); the wise choose the good.","The Self is never born and never dies; killing and being killed touch only the body. (The Gita repeats this almost word for word.)","The chariot image: the Self rides in the body, with intellect as driver, mind as reins and the senses as horses.","The Self is not reached by lectures, cleverness or much learning alone; it reveals itself to the one who truly seeks it.","The path is as sharp as a razor's edge; arise, awake, and learn from those who know."],
+  verses:["katha-1-2-2","katha-1-2-18","katha-1-2-19","katha-1-2-23","katha-1-3-3","katha-1-3-4","katha-1-3-14"],
+  concepts:["shreyas-preyas","chariot","ego","atman-brahman"]},
+ {id:"prashna", name:"Prashna", veda:"Atharva Veda", size:"6 questions", built:true,
+  oneLine:"Six seekers bring six questions to the sage Pippalada: on creation, prana (life-force), sleep and dreams, and Om.",
+  setting:"Belongs to the Pippalada branch of the Atharva Veda. The name means \"question\": the text is built as six questions and six answers.",
+  story:"Six seekers, each already devoted to Brahman, come to the sage Pippalada with fuel in their hands, the traditional sign of a student asking to be taught. He does not answer at once. He tells them to live with him for a year in discipline, faith and self-restraint, and only then to ask whatever they wish. Each then asks one question, and the questions move steadily inward. Kabandhi asks where living beings come from. Bhargava asks which powers hold the body together. Pippalada tells how speech, mind, eye and ear once quarrelled over which of them was greatest, until prana, the life-breath, began to leave the body and all of them were dragged out with it, like bees following the leader of the hive. Kausalya asks where prana itself comes from. Gargya asks what sleeps and what stays awake in a person, and who sees dreams. Satyakama asks what meditation on Om until death achieves. Sukesha asks about the person of sixteen parts, and learns that it is found within the body itself. At the end the six honour Pippalada: \"You are our father, who has carried us across ignorance to the far shore.\"",
+  shanti:"mandukya-shanti",
+  teaching:["Creation proceeds from a pair: prana (life, energy) and rayi (matter, form), seen in the sun and the moon (question 1).","Prana is the chief of the body's powers; the senses depend on it, not the reverse (question 2).","Prana itself is born from the Self, as a shadow is cast by a person (question 3).","In deep sleep the senses gather into the mind as the sun's rays gather into the sun at sunset (question 4).","Om is both the higher and the lower Brahman; the depth of meditation on it determines what it leads to (question 5).","The person of sixteen parts is within the body; the parts arise from it and dissolve back into it like rivers into the sea (question 6)."],
+  verses:["prashna-3-3","prashna-4-2","prashna-5-2"],
+  concepts:["om","turiya","koshas"]},
+ {id:"mundaka", name:"Mundaka", veda:"Atharva Veda", size:"3 chapters, 64 verses", built:true,
+  oneLine:"Lower knowledge (ritual and learning) versus higher knowledge (of the imperishable). Home of the two birds on one tree and \"Satyameva jayate\".",
+  setting:"Belongs to the Atharva Veda and is in verse throughout. The name is usually linked to mundana, \"shaving\": possibly because it was addressed to shaven-headed renunciants, or because it shaves away ignorance.",
+  story:"Shaunaka, a wealthy householder with a great estate, comes formally to the sage Angiras and asks the question the whole text answers: \"Sir, what is that which, once known, makes all this known?\" Angiras replies that there are two kinds of knowledge. The lower is everything that can be learned and taught: the four Vedas and the six sciences that support them, from phonetics and ritual to grammar and astronomy. The higher is that by which the imperishable is reached. The text then shows why ritual alone cannot satisfy. Worlds earned by action are themselves made, so they end; sacrifices are like unsteady boats that cannot carry you across. The seeker who sees this should go to a teacher, fuel in hand. The rest of the text gives the higher knowledge through images: a spider spinning its thread from itself, sparks rising from a fire, the bow and arrow of Om, two birds on one tree, and rivers losing their names in the sea.",
+  shanti:"mandukya-shanti",
+  teaching:["Two kinds of knowledge: the lower (all learning, including the Vedas themselves) and the higher (knowledge of the imperishable) (1.1.4 to 1.1.5).","What is made cannot give what is unmade; action earns only temporary results, so the wise turn to a teacher (1.2.12).","The universe comes from the imperishable as a web comes from a spider and sparks from a fire (1.1.7, 2.1.1).","Om is the bow, the self the arrow, Brahman the target: hit it with undistracted attention (2.2.4).","Two birds on one tree: the one who eats the fruit grieves, until it sees the other, the Lord, and is freed from sorrow (3.1.1 to 3.1.2).","Truth alone triumphs (3.1.6), and the knower of Brahman becomes Brahman (3.2.9)."],
+  verses:["mundaka-1-1-3","mundaka-1-1-5","mundaka-1-2-12","mundaka-2-2-4","mundaka-3-1-1","mundaka-3-1-2","mundaka-3-1-6","mundaka-3-2-8"],
+  concepts:["two-birds","ego","om","atman-brahman"]},
+ {id:"mandukya", name:"Mandukya", veda:"Atharva Veda", size:"12 verses", built:true,
+  oneLine:"The shortest principal Upanishad: Om, the three states of experience, and the fourth (Turiya) that underlies them.",
+  setting:"No dialogue. Twelve prose verses. Its importance comes largely through Gaudapada's Mandukya Karika, the earliest systematic Advaita text, on which Shankara also commented.",
+  story:"There is no narrative. The Mandukya does something more like a structured analysis: it takes the whole of a human life (waking, dreaming and dreamless sleep) and asks what remains constant through all three. It maps those three states onto the three sounds of the syllable A-U-M, and identifies the silence after the sound with the fourth, Turiya, which is not a fourth state alongside the others but the awareness in which the other three come and go. The later Muktika Upanishad claims that the Mandukya alone is enough for liberation.",
+  shanti:"mandukya-shanti",
+  teaching:["Om is everything: past, present, future, and what lies beyond time.","\"This Self is Brahman\" (ayam atma brahma), one of the four great sayings.","The Self has four \"quarters\": waking (Vaishvanara), dreaming (Taijasa), deep sleep (Prajna) and the fourth (Turiya).","Turiya is described only by negation: not inward-knowing, not outward-knowing, not a mass of knowing. It is peaceful, auspicious and non-dual.","A = waking, U = dreaming, M = deep sleep; the silence after AUM = Turiya."],
+  verses:["mandukya-1","mandukya-2","mandukya-7"],
+  concepts:["turiya","om","atman-brahman"]},
+ {id:"taittiriya", name:"Taittiriya", veda:"Krishna Yajur Veda", size:"3 sections (vallis)", built:true,
+  oneLine:"The five sheaths (koshas) of the person, peeled back from body to bliss; \"Brahman is truth, knowledge, infinite\".",
+  setting:"Part of the Taittiriya Aranyaka of the Krishna Yajur Veda. It has three sections: the Shiksha Valli on recitation and conduct, the Brahmananda Valli on Brahman and bliss, and the Bhrigu Valli, the story of Bhrigu's inquiry.",
+  story:"The third section is one of the finest teaching stories in the Upanishads. Bhrigu goes to his father, Varuna, and says, \"Sir, teach me Brahman.\" Varuna does not give him an answer. He gives him a test that any answer must pass: Brahman is that from which beings are born, by which they live, and into which they return. \"Seek to know that through inquiry (tapas).\" Bhrigu goes away, reflects, and concludes that food is Brahman, since beings are born from food, live by it and return to it. He goes back to his father, who says only: inquire further. In turn Bhrigu tries prana (life-breath), then mind, then understanding. Each time the answer fits the test only partly, and each time he is sent back. Finally he understands that bliss is Brahman, and this time he is not sent back. The method is the teaching: the student is not handed the truth but given a test, and works his own way through the layers of the person. The same five layers appear in the second section as the five sheaths.",
+  shanti:"katha-shanti",
+  teaching:["Brahman is defined as truth, knowledge and the infinite (2.1).","The person is five nested sheaths: food, vital breath, mind, understanding and bliss (2.1 to 2.5).","Brahman is that from which beings arise, by which they live and into which they return: a definition by function, not by description (3.1).","Words and mind turn back without reaching it; one who knows the bliss of Brahman fears nothing (2.9).","The graduation address: speak the truth, practise dharma, do not neglect study; treat mother, father, teacher and guest as divine (1.11)."],
+  verses:["taittiriya-1-11","taittiriya-2-1","taittiriya-2-9","taittiriya-3-1","taittiriya-3-6"],
+  concepts:["koshas","ego","atman-brahman"]},
+ {id:"aitareya", name:"Aitareya", veda:"Rig Veda", size:"3 chapters", built:true,
+  oneLine:"Creation as the Self's own unfolding; ends with the great saying \"Consciousness is Brahman\" (prajnanam brahma).",
+  setting:"Part of the Aitareya Aranyaka of the Rig Veda. It is the only Rig Veda text among the ten principal Upanishads Shankara commented on.",
+  story:"The Aitareya tells creation as a story about the Self. In the beginning there was only the Self; nothing else so much as blinked. It thought, \"Let me create worlds,\" and brought forth the worlds and a cosmic person. From that person's mouth, nose, eyes and ears came speech, breath, sight and hearing, and from these the gods of fire, wind, sun and the directions. The gods, now hungry, asked for a dwelling, and the Self offered them a human body. Each entered it: fire became speech and entered the mouth, wind became breath and entered the nose, the sun became sight and entered the eyes. Then the Self asked itself, \"How could this exist without me?\" and entered the body through the crown of the head. Looking at the person it had made, it saw Brahman pervading everything and said, \"I have seen it.\" The final chapter turns the story into a question for the reader: who is this Self we worship? Is it what sees, hears, smells, speaks? Its answer: all of these are names of consciousness, and consciousness is Brahman.",
+  shanti:"rig-shanti",
+  teaching:["In the beginning the Self alone existed; creation is the Self's own unfolding (1.1.1).","The senses are cosmic powers (fire, wind, sun) that have entered the body; the human being is the universe in miniature (1.2).","The Self enters its own creation and becomes the knower within it (1.3.11 to 1.3.13).","A person has three births: conception, physical birth, and rebirth after death (chapter 2).","Every faculty of knowing is a name of consciousness, and consciousness is Brahman (chapter 3)."],
+  verses:["aitareya-1-1-1","aitareya-3-1","aitareya-3-3"],
+  concepts:["atman-brahman"]},
+ {id:"chandogya", name:"Chandogya", veda:"Sama Veda", size:"8 chapters", built:true,
+  oneLine:"Uddalaka teaches his son Shvetaketu with clay, salt and a banyan seed, nine times concluding \"You are That\" (tat tvam asi).",
+  setting:"Part of the Chandogya Brahmana of the Sama Veda, the Veda of chanted hymns, which is why its opening chapters dwell on Om and the sacred chant (udgitha). With the Brihadaranyaka it is one of the two oldest and longest Upanishads, and the richest in stories.",
+  story:"Chapter 6 holds the most famous teaching scene in the Upanishads. Shvetaketu is sent away at twelve to study and comes home at twenty-four, having learned all the Vedas and very pleased with himself. His father, Uddalaka Aruni, asks him one question: \"Did you ask for that teaching by which the unheard becomes heard, the unthought becomes thought, the unknown becomes known?\" Shvetaketu has never heard of such a thing. Uddalaka begins with clay: know one lump of clay and you know everything made of clay, because pots and jars are only names, and the clay is what is real. Then he teaches through experiments. He has his son split a banyan seed and asks what he sees inside. \"Nothing at all, sir.\" From that invisible essence, says the father, this great tree grows. He has him drop salt into water overnight; in the morning the salt cannot be found, yet every sip tastes of it. So the Self is present everywhere though unseen. Nine times, after nine illustrations, he ends the same way: \"That is the truth. That is the Self. You are That, Shvetaketu.\" Other chapters are just as memorable. The boy Satyakama honestly admits he does not know who his father is, and is accepted as a student because of his truthfulness (4.4). The learned Narada confesses that all his learning has not freed him from sorrow (7.1). And Indra and the demon Virochana both study the Self with Prajapati: Virochana leaves satisfied that the body is the Self, while Indra keeps returning until he understands (8.7 to 8.12).",
+  shanti:"sama-shanti",
+  teaching:["All this is Brahman; meditate on it calmly as that from which the world arises, by which it lives and into which it dissolves (3.14.1).","Know the one, and you know all its forms: pots are names, and the clay is what is real (6.1.4).","In the beginning there was only Being, one without a second (6.2.1).","You are That: the subtle essence of the whole world is your own Self (6.8.7 to 6.16.3).","Happiness lies only in the infinite (bhuma), never in the small (7.23.1).","Truthfulness qualifies a person for knowledge (Satyakama, 4.4); mistaking the body for the Self is the basic error (Indra and Virochana, chapter 8)."],
+  verses:["chandogya-3-14-1","chandogya-6-1-4","chandogya-6-2-1","chandogya-6-8-7","chandogya-7-23-1","chandogya-8-12-1"],
+  concepts:["atman-brahman","maya","purnam","ego"]},
+ {id:"brihadaranyaka", name:"Brihadaranyaka", veda:"Shukla Yajur Veda", size:"6 chapters", built:true,
+  oneLine:"The longest and possibly oldest: Yajnavalkya debates Gargi, teaches Maitreyi and King Janaka; \"neti neti\" and \"I am Brahman\".",
+  setting:"The concluding part of the Shatapatha Brahmana of the Shukla Yajur Veda. Its name means \"the great forest teaching\". It is the longest Upanishad and probably among the oldest, and the sage Yajnavalkya dominates its middle chapters.",
+  story:"Yajnavalkya is the great personality of the Upanishads: brilliant, witty and sometimes sharp. King Janaka of Videha holds a great sacrifice and offers a thousand cows, with gold tied to their horns, to the wisest Brahmin present. No one dares claim them until Yajnavalkya tells his student to drive them home. The other sages then challenge him one after another (chapter 3). Among them is Gargi Vachaknavi, a woman philosopher, who questions him twice, pressing step by step: on what is the world woven, warp and woof? And on what is that woven? He answers each time, until he tells her that what lies beyond is the imperishable, and that she must not press further. Later, when Yajnavalkya decides to leave home for the life of a renunciant, he offers to divide his property between his two wives. Maitreyi asks, \"If the whole earth full of wealth were mine, would it make me immortal?\" \"No,\" he says. \"Then what would I do with it? Tell me what you know.\" He teaches her that husband, wife, children and wealth are dear not for their own sake but for the sake of the Self, and that the Self is what must be heard, reflected on and meditated upon (2.4). With King Janaka he explores dreaming and deep sleep, and asks: when the sun has set, the moon has set, the fire has gone out and speech is silent, what is a person's light? The Self alone is his light (4.3).",
+  shanti:"isha-shanti",
+  teaching:["\"Lead me from the unreal to the real, from darkness to light, from death to immortality\" (1.3.28).","\"I am Brahman\": whoever knows this becomes all (1.4.10).","Brahman is taught by \"not this, not this\" (2.3.6).","Everything is dear for the sake of the Self; the Self is to be heard, reflected on and meditated upon (2.4.5). This became the three-step method of Advaita study.","The knower cannot be known as an object: \"By what would one know the knower?\" (2.4.14).","The Self is its own light, shining when every other light has gone out (4.3.6).","Self-control, giving and compassion: the three \"Da\"s of the thunder (5.2)."],
+  verses:["brihad-1-3-28","brihad-1-4-1","brihad-1-4-10","brihad-2-3-6","brihad-2-4-5","brihad-2-4-14","brihad-5-2-3"],
+  concepts:["neti-neti","atman-brahman","purnam","ego"]},
+ {id:"shvetashvatara", name:"Shvetashvatara", veda:"Krishna Yajur Veda", size:"6 chapters, 113 verses", built:true,
+  oneLine:"The most devotional of the group: one Lord (Rudra) as the source; nature is maya and the Lord the wielder of maya (4.10).",
+  setting:"Attached to the Krishna Yajur Veda and named after the sage who taught it (the name means \"one with a white mule\"). It is the most theistic of the principal Upanishads, centred on one personal Lord called Rudra or Shiva, and the first to use the word bhakti, devotion.",
+  story:"The text opens not with a story but with something like a seminar. A group who discuss Brahman ask the basic questions together. What is the cause? Is it Brahman? From where are we born? By what do we live? Where do we finally rest? Could the cause be time, or nature, or necessity, or chance, or the elements, or a person? They find each of these insufficient on its own. Through meditation they then see the power of God, hidden in its own qualities, as the one cause that governs all the others (1.1 to 1.3). The final chapter says that the sage Shvetashvatara came to know Brahman through austerity and the grace of God, and taught it to the most advanced renunciants (6.21).",
+  shanti:"katha-shanti",
+  teaching:["The cause of the world is not time, nature, chance or the elements on their own, but the power of the one God (1.1 to 1.3).","Three are to be known as one Brahman: the enjoyer (the individual), the enjoyed (the world) and the one who moves both (the Lord) (1.12).","Knowing the great Person beyond darkness is the only way beyond death (3.8).","Nature is maya; the great Lord is the wielder of maya (4.10).","One God is hidden in all beings: the witness, pure consciousness, alone and beyond all qualities (6.11).","To one with supreme devotion to God, and to the teacher as to God, these teachings shine out (6.23)."],
+  verses:["shvet-1-1","shvet-3-8","shvet-4-10","shvet-6-11","shvet-6-23"],
+  concepts:["maya","two-birds","atman-brahman"]},
+ {id:"maitri", name:"Maitri", veda:"Krishna Yajur Veda (Maitrayani branch)", size:"7 chapters", built:true,
+  oneLine:"King Brihadratha, disillusioned with the body, learns from the sage Shakayanya; includes an early six-limbed yoga. Shankara did not comment on it.",
+  setting:"Associated with the Maitrayani branch of the Krishna Yajur Veda, though the Muktika list places it with the Sama Veda. It is generally dated later than the other eleven and shows contact with Samkhya philosophy and early yoga. Shankara did not comment on it, but it is often counted among the principal Upanishads.",
+  story:"King Brihadratha hands his kingdom to his eldest son and goes into the forest. There he stands for a thousand days with his arms raised, gazing at the sun. The sage Shakayanya, who knows the Self, arrives \"like a fire without smoke\" and offers him a boon. The king asks only to be taught the Self. The sage tries to put him off and suggests he ask for something else. The king refuses, and describes with disgust what the body really is: a foul-smelling, insubstantial thing of bones, skin, sinew and marrow, subject to desire, anger, greed, fear, grief, hunger, old age and death. He has seen oceans dry up, mountains fall and great kings lose everything. In such a world, he asks, what is the use of enjoying desires? Moved, the sage teaches him what he himself learned from the sage Maitri: the difference between the elemental self, caught up in the body and its actions, and the pure Self, which is untouched by them.",
+  shanti:null,
+  teaching:["The body and the world are impermanent; seeing this clearly is what turns a person toward the Self (chapter 1).","Thinking \"this is I\" and \"this is mine\", a person binds himself like a bird in a net (3.2).","There are two selves: the elemental self (bhutatman), bound by the results of action, and the pure Self, which stays unaffected, like a drop of water on a lotus leaf (chapter 3).","Yoga has six limbs: breath control, withdrawal of the senses, meditation, concentration, reasoning and absorption (6.18).","The mind alone is the cause of bondage and of liberation: attached to objects it binds; free of them it liberates (6.34).","What one thinks, one becomes: this is the eternal secret (6.34)."],
+  verses:["maitri-3-2","maitri-6-18","maitri-6-34"],
+  concepts:["ego","chariot","shreyas-preyas"]}
+];
+
+const VERSES = {
+ "isha-shanti":{up:"isha",ref:"Isha, peace invocation",
+  sa:"ॐ पूर्णमदः पूर्णमिदं पूर्णात्पूर्णमुदच्यते। पूर्णस्य पूर्णमादाय पूर्णमेवावशिष्यते॥",
+  tr:"oṃ pūrṇam adaḥ pūrṇam idaṃ pūrṇāt pūrṇam udacyate | pūrṇasya pūrṇam ādāya pūrṇam evāvaśiṣyate ||",
+  en:"That is full; this is full. From the full, the full comes forth. Take the full from the full, and the full alone remains.",
+  note:"\"That\" is the unseen reality and \"this\" is the visible world. The verse refuses the idea that the world is a piece broken off from the whole, which would leave the whole diminished. Nothing is subtracted because nothing was ever separate.",
+  concepts:["purnam"],tags:["inadequacy","emptiness","scarcity","not enough"]},
+ "isha-1":{up:"isha",ref:"Isha 1",
+  sa:"ईशा वास्यमिदं सर्वं यत्किञ्च जगत्यां जगत्। तेन त्यक्तेन भुञ्जीथा मा गृधः कस्यस्विद्धनम्॥",
+  tr:"īśā vāsyam idaṃ sarvaṃ yat kiñca jagatyāṃ jagat | tena tyaktena bhuñjīthā mā gṛdhaḥ kasya svid dhanam ||",
+  en:"All this, whatever moves in this moving world, is to be clothed in the Lord. Find your enjoyment through letting go. Do not covet: whose, after all, is wealth?",
+  note:"The verb vāsyam can mean \"to be covered\" or \"to be dwelt in\". Either way the instruction is about perception first: see the world as belonging to the Lord, and the craving to own it loses its grip. The ethical teaching (do not covet) follows from the change in seeing.",
+  readings:{
+   advaita:"Shankara reads \"cover\" as: cover over the appearance of a separate world with the vision of the Lord, who is your own Self. Once the world is seen as Brahman, there is nothing separate to grasp, so renunciation is not a sacrifice but a recognition.",
+   vishishta:"For Ramanuja's school the world is real and is the body of the Lord, who dwells in it as its inner controller. \"Covering\" means seeing everything as pervaded and owned by him; the right use of things is as his property, offered back to him.",
+   dvaita:"For Madhva the Lord is fully independent and the world is real but wholly dependent on him. The verse teaches that the Lord dwells in and controls everything, so one should accept only what he allots and not covet what belongs to others."},
+  gita:"Gita 3.9 to 3.13 develops the same idea: act and enjoy as an offering, not as a grasping owner.",
+  concepts:["atman-brahman","ego"],tags:["greed","money","desire","wanting","possessions","envy","jealousy","materialism"]},
+ "isha-2":{up:"isha",ref:"Isha 2",
+  sa:"कुर्वन्नेवेह कर्माणि जिजीविषेच्छतं समाः। एवं त्वयि नान्यथेतोऽस्ति न कर्म लिप्यते नरे॥",
+  tr:"kurvann eveha karmāṇi jijīviṣec chataṃ samāḥ | evaṃ tvayi nānyatheto'sti na karma lipyate nare ||",
+  en:"Doing your work here, you may wish to live a hundred years. For you there is no other way than this: in this way action does not cling to a person.",
+  note:"Right after advising renunciation, the text says: keep working, and live long. The tension is deliberate. Letting go is about the grasping, not about abandoning the world.",
+  gita:"Gita 2.47 and 3.8: you have a right to action, never to its fruits; action is better than inaction.",
+  concepts:[],tags:["work","purpose","burnout","duty","career","retirement"]},
+ "isha-6":{up:"isha",ref:"Isha 6",
+  sa:"यस्तु सर्वाणि भूतान्यात्मन्येवानुपश्यति। सर्वभूतेषु चात्मानं ततो न विजुगुप्सते॥",
+  tr:"yas tu sarvāṇi bhūtāny ātmany evānupaśyati | sarvabhūteṣu cātmānaṃ tato na vijugupsate ||",
+  en:"One who sees all beings in the Self, and the Self in all beings, no longer shrinks from anything.",
+  note:"Aversion depends on a boundary between \"me\" and \"the other\". If the same Self is seen on both sides of the boundary, there is nothing to recoil from.",
+  gita:"Gita 6.29: the yogi sees the Self in all beings and all beings in the Self.",
+  concepts:["atman-brahman"],tags:["hatred","anger at others","prejudice","loneliness","disgust","conflict"]},
+ "isha-7":{up:"isha",ref:"Isha 7",
+  sa:"यस्मिन्सर्वाणि भूतान्यात्मैवाभूद्विजानतः। तत्र को मोहः कः शोक एकत्वमनुपश्यतः॥",
+  tr:"yasmin sarvāṇi bhūtāny ātmaivābhūd vijānataḥ | tatra ko mohaḥ kaḥ śoka ekatvam anupaśyataḥ ||",
+  en:"For the one who knows, in whom all beings have become the Self, what delusion, what sorrow can there be, seeing oneness everywhere?",
+  note:"Verse 6 removes aversion; verse 7 goes further and removes grief and confusion. The logic: sorrow needs a self that has lost something separate from it.",
+  concepts:["atman-brahman"],tags:["grief","sorrow","loss","bereavement","confusion"]},
+ "isha-15":{up:"isha",ref:"Isha 15",
+  sa:"हिरण्मयेन पात्रेण सत्यस्यापिहितं मुखम्। तत्त्वं पूषन्नपावृणु सत्यधर्माय दृष्टये॥",
+  tr:"hiraṇmayena pātreṇa satyasyāpihitaṃ mukham | tat tvaṃ pūṣann apāvṛṇu satyadharmāya dṛṣṭaye ||",
+  en:"The face of truth is hidden by a golden lid. Remove it, O Pushan (the nourishing sun), so that I, devoted to truth, may see.",
+  note:"The lid is golden: what hides the truth is not something ugly but something attractive. Brilliance, success and pleasant appearances are the hardest veils to see through.",
+  concepts:[],tags:["truth","illusion","success","distraction","death","dying"]},
+ "katha-shanti":{up:"katha",ref:"Katha, peace invocation",
+  sa:"ॐ सह नाववतु। सह नौ भुनक्तु। सह वीर्यं करवावहै। तेजस्वि नावधीतमस्तु मा विद्विषावहै॥",
+  tr:"oṃ saha nāv avatu | saha nau bhunaktu | saha vīryaṃ karavāvahai | tejasvi nāv adhītam astu | mā vidviṣāvahai ||",
+  en:"May it protect us both, teacher and student. May it nourish us both. May we work together with energy. May our study be luminous. May we not resent one another.",
+  note:"A prayer for the teaching relationship itself, said together by teacher and student before study begins. Fitting for an Upanishad that is entirely a dialogue.",
+  concepts:[],tags:["teaching","learning","students","teamwork"]},
+ "katha-1-2-2":{up:"katha",ref:"Katha 1.2.2",
+  sa:"श्रेयश्च प्रेयश्च मनुष्यमेतस्तौ सम्परीत्य विविनक्ति धीरः। श्रेयो हि धीरोऽभि प्रेयसो वृणीते प्रेयो मन्दो योगक्षेमाद्वृणीते॥",
+  tr:"śreyaś ca preyaś ca manuṣyam etas tau samparītya vivinakti dhīraḥ | śreyo hi dhīro'bhi preyaso vṛṇīte preyo mando yogakṣemād vṛṇīte ||",
+  en:"The good and the pleasant both approach a person. The wise one examines them and tells them apart, choosing the good over the pleasant. The dull one chooses the pleasant, for the sake of getting and keeping.",
+  note:"This is Yama's opening move, and it explains the whole story: Nachiketa has just refused every pleasant thing Yama offered. That refusal is the proof that he can discriminate, which is the qualification for the teaching.",
+  concepts:["shreyas-preyas"],tags:["choice","decision","temptation","discipline","habits","short-term","willpower"]},
+ "katha-1-2-18":{up:"katha",ref:"Katha 1.2.18",
+  sa:"न जायते म्रियते वा विपश्चिन्नायं कुतश्चिन्न बभूव कश्चित्। अजो नित्यः शाश्वतोऽयं पुराणो न हन्यते हन्यमाने शरीरे॥",
+  tr:"na jāyate mriyate vā vipaścin nāyaṃ kutaścin na babhūva kaścit | ajo nityaḥ śāśvato'yaṃ purāṇo na hanyate hanyamāne śarīre ||",
+  en:"The knowing Self is not born and does not die. It did not come from anywhere, and it did not become anything. Unborn, eternal, everlasting, ancient: it is not killed when the body is killed.",
+  note:"This is the direct answer to Nachiketa's third question. Notice the method: rather than describing an afterlife, Yama denies that birth and death apply to the Self at all.",
+  readings:{
+   advaita:"There is one Self, pure consciousness, which only appears to be many through the limiting adjuncts of body and mind. Birth and death belong to those adjuncts. The Self in you and the Self in everyone is the same unborn awareness.",
+   vishishta:"Each individual self (jiva) is genuinely eternal and never perishes, but there are many such selves, and each exists as a mode or part of Brahman, who is their inner Self.",
+   dvaita:"Each soul is eternal and was never created, but souls are many, distinct from each other, and forever distinct from and dependent on Vishnu."},
+  gita:"Gita 2.20 repeats this verse almost word for word. It is one of the clearest proofs that the Gita draws directly on the Upanishads.",
+  concepts:["atman-brahman"],tags:["death","fear of death","dying","mortality","loss","grief","afterlife"]},
+ "katha-1-2-19":{up:"katha",ref:"Katha 1.2.19",
+  sa:"हन्ता चेन्मन्यते हन्तुं हतश्चेन्मन्यते हतम्। उभौ तौ न विजानीतो नायं हन्ति न हन्यते॥",
+  tr:"hantā cen manyate hantuṃ hataś cen manyate hatam | ubhau tau na vijānīto nāyaṃ hanti na hanyate ||",
+  en:"If the slayer thinks he slays, and the slain thinks he is slain, neither of them understands. This does not slay, and it is not slain.",
+  gita:"Gita 2.19 is nearly identical.",
+  concepts:["atman-brahman"],tags:["death","fear","violence","victim"]},
+ "katha-1-2-23":{up:"katha",ref:"Katha 1.2.23",
+  sa:"नायमात्मा प्रवचनेन लभ्यो न मेधया न बहुना श्रुतेन। यमेवैष वृणुते तेन लभ्यस्तस्यैष आत्मा विवृणुते तनूं स्वाम्॥",
+  tr:"nāyam ātmā pravacanena labhyo na medhayā na bahunā śrutena | yam evaiṣa vṛṇute tena labhyas tasyaiṣa ātmā vivṛṇute tanūṃ svām ||",
+  en:"This Self is not gained by discourse, nor by intellect, nor by much learning. It is gained by the one it chooses; to that one the Self reveals its own nature.",
+  note:"A striking line inside a teaching text: teaching alone is not enough. The verse is read in two ways. One reading: the seeker who chooses the Self wholeheartedly gains it. The other: the Self (or the Lord) chooses whom to reveal itself to.",
+  readings:{
+   advaita:"Shankara reads it reflexively: the seeker who chooses (seeks) only the Self attains it, because the Self is already one's own nature and reveals itself once the seeking is single-minded.",
+   vishishta:"Read as grace: the Lord chooses the devotee who holds him dearest, and reveals himself to that person.",
+   dvaita:"Also read as grace: attainment depends on the choice of the supreme Lord, who is pleased by devotion."},
+  concepts:["atman-brahman"],tags:["learning","study","knowledge","intellect","grace","spiritual practice","faith"]},
+ "katha-1-3-3":{up:"katha",ref:"Katha 1.3.3",
+  sa:"आत्मानं रथिनं विद्धि शरीरं रथमेव तु। बुद्धिं तु सारथिं विद्धि मनः प्रग्रहमेव च॥",
+  tr:"ātmānaṃ rathinaṃ viddhi śarīraṃ ratham eva tu | buddhiṃ tu sārathiṃ viddhi manaḥ pragraham eva ca ||",
+  en:"Know the Self as the rider in the chariot, and the body as the chariot. Know the intellect as the charioteer, and the mind as the reins.",
+  concepts:["chariot"],tags:["self-control","anger","restless mind","impulses","discipline","addiction","focus","stress"]},
+ "katha-1-3-4":{up:"katha",ref:"Katha 1.3.4",
+  sa:"इन्द्रियाणि हयानाहुर्विषयांस्तेषु गोचरान्। आत्मेन्द्रियमनोयुक्तं भोक्तेत्याहुर्मनीषिणः॥",
+  tr:"indriyāṇi hayān āhur viṣayāṃs teṣu gocarān | ātmendriyamanoyuktaṃ bhoktety āhur manīṣiṇaḥ ||",
+  en:"The senses, they say, are the horses, and the objects of the senses are the roads they run on. The Self joined with body, senses and mind, the wise call the experiencer.",
+  concepts:["chariot","ego"],tags:["self-control","senses","distraction","temptation","ego"]},
+ "katha-1-3-14":{up:"katha",ref:"Katha 1.3.14",
+  sa:"उत्तिष्ठत जाग्रत प्राप्य वरान्निबोधत। क्षुरस्य धारा निशिता दुरत्यया दुर्गं पथस्तत्कवयो वदन्ति॥",
+  tr:"uttiṣṭhata jāgrata prāpya varān nibodhata | kṣurasya dhārā niśitā duratyayā durgaṃ pathas tat kavayo vadanti ||",
+  en:"Arise! Awake! Go to the great teachers and learn. Sharp as a razor's edge, hard to cross: so the sages describe this path.",
+  note:"Swami Vivekananda made the first line his rallying cry. W. Somerset Maugham took the title of his novel The Razor's Edge from the second.",
+  concepts:[],tags:["motivation","laziness","procrastination","courage","difficulty","perseverance"]},
+ "mandukya-shanti":{up:"mandukya",ref:"Mandukya, peace invocation (opening lines)",
+  sa:"ॐ भद्रं कर्णेभिः शृणुयाम देवाः। भद्रं पश्येमाक्षभिर्यजत्राः॥",
+  tr:"oṃ bhadraṃ karṇebhiḥ śṛṇuyāma devāḥ | bhadraṃ paśyemākṣabhir yajatrāḥ ||",
+  en:"O gods, may we hear what is auspicious with our ears. O worthy ones, may we see what is auspicious with our eyes.",
+  concepts:[],tags:["peace","prayer"]},
+ "mandukya-1":{up:"mandukya",ref:"Mandukya 1",
+  sa:"ओमित्येतदक्षरमिदं सर्वं तस्योपव्याख्यानं भूतं भवद्भविष्यदिति सर्वमोङ्कार एव। यच्चान्यत्त्रिकालातीतं तदप्योङ्कार एव॥",
+  tr:"om ity etad akṣaram idaṃ sarvaṃ tasyopavyākhyānaṃ bhūtaṃ bhavad bhaviṣyad iti sarvam oṅkāra eva | yac cānyat trikālātītaṃ tad apy oṅkāra eva ||",
+  en:"Om: this syllable is all this. Its explanation: past, present and future, all of it is Om. And whatever else lies beyond the three times, that too is Om.",
+  concepts:["om"],tags:["om","meditation","time"]},
+ "mandukya-2":{up:"mandukya",ref:"Mandukya 2",
+  sa:"सर्वं ह्येतद् ब्रह्मायमात्मा ब्रह्म सोऽयमात्मा चतुष्पात्॥",
+  tr:"sarvaṃ hy etad brahma ayam ātmā brahma so'yam ātmā catuṣpāt ||",
+  en:"All this is Brahman. This Self is Brahman. This Self has four quarters.",
+  note:"In one short line the text moves from \"everything\" to \"this Self\" and declares them identical. It then announces the method for the rest of the text: examining the Self in four \"quarters\".",
+  concepts:["atman-brahman","turiya"],tags:["identity","who am I","self"]},
+ "mandukya-7":{up:"mandukya",ref:"Mandukya 7",
+  sa:"नान्तःप्रज्ञं न बहिष्प्रज्ञं नोभयतःप्रज्ञं न प्रज्ञानघनं न प्रज्ञं नाप्रज्ञम्। अदृष्टमव्यवहार्यमग्राह्यमलक्षणमचिन्त्यमव्यपदेश्यमेकात्मप्रत्ययसारं प्रपञ्चोपशमं शान्तं शिवमद्वैतं चतुर्थं मन्यन्ते स आत्मा स विज्ञेयः॥",
+  tr:"nāntaḥprajñaṃ na bahiṣprajñaṃ nobhayataḥprajñaṃ na prajñānaghanaṃ na prajñaṃ nāprajñam | adṛṣṭam avyavahāryam agrāhyam alakṣaṇam acintyam avyapadeśyam ekātmapratyayasāraṃ prapañcopaśamaṃ śāntaṃ śivam advaitaṃ caturthaṃ manyante sa ātmā sa vijñeyaḥ ||",
+  en:"Not knowing inwardly (as in dream), not knowing outwardly (as in waking), not knowing both ways, not a dense mass of knowing (as in deep sleep), not knowing, not unknowing. Unseen, beyond dealings, ungraspable, without marks, unthinkable, indescribable; its essence is the sense of being one Self; in it the world comes to rest; peaceful, auspicious, non-dual. This they consider the fourth. That is the Self; that is what is to be known.",
+  note:"Every phrase first rules out one of the three states, then rules out any description at all. The only positive pointers are \"the essence of the sense of being one Self\" and \"peaceful, auspicious, non-dual\". The word advaita (non-dual) appears right here.",
+  readings:{
+   advaita:"Turiya is not a fourth state to be reached later; it is the witnessing awareness present in all three states, on which they are superimposed. Gaudapada's Karika on this text is the foundation of Advaita.",
+   vishishta:"Vishishtadvaita commentators (Ramanuja himself did not comment on this text) read the four quarters as Brahman abiding as the inner controller of the self in each state, with the fourth as Brahman in its own pure nature, still distinct from the individual self.",
+   dvaita:"Madhva reads the four quarters as four forms of Vishnu (Vishva, Taijasa, Prajna and Turiya) that govern the soul in each state. The \"non-dual\" here means the Lord has no equal, not that the soul is identical with him."},
+  concepts:["turiya"],tags:["sleep","dreams","consciousness","awareness","meditation","peace","who am I"]},
+ "brihad-1-4-1":{up:"brihadaranyaka",ref:"Brihadaranyaka 1.4.1–2 (selections)",
+  sa:"आत्मैवेदमग्र आसीत्पुरुषविधः। सोऽनुवीक्ष्य नान्यदात्मनोऽपश्यत्। सोऽहमस्मीत्यग्रे व्याहरत्ततोऽहंनामाभवत्। … सोऽबिभेत्तस्मादेकाकी बिभेति। स हायमीक्षां चक्रे यन्मदन्यन्नास्ति कस्मान्नु बिभेमीति। तत एवास्य भयं वीयाय। कस्माद्ध्यभेष्यत्। द्वितीयाद्वै भयं भवति॥",
+  tr:"ātmaivedam agra āsīt puruṣavidhaḥ | so'nuvīkṣya nānyad ātmano'paśyat | so'ham asmīty agre vyāharat tato'haṃnāmābhavat | … so'bibhet tasmād ekākī bibheti | sa hāyam īkṣāṃ cakre yan mad anyan nāsti kasmān nu bibhemīti | tata evāsya bhayaṃ vīyāya | kasmād dhy abheṣyat | dvitīyād vai bhayaṃ bhavati ||",
+  en:"In the beginning this was the Self alone, in the form of a person. Looking around, it saw nothing other than itself. It first said, \"I am,\" and so the name \"I\" came to be. … It was afraid; that is why one who is alone is afraid. Then it reflected: \"Since there is nothing other than me, what am I afraid of?\" At that its fear passed. For what was there to fear? Fear arises only from a second.",
+  note:"A complete theory of the ego in a few lines. The \"I\" appears by setting itself apart, and fear comes with the sense of an \"other\". The fear ends not by defeating the other but by seeing that there is no second.",
+  concepts:["ego"],tags:["ego","fear","anxiety","loneliness","alone","insecurity","who am I"]},
+ "maitri-3-2":{up:"maitri",ref:"Maitri 3.2 (selection)",
+  sa:"अहं सो ममेदमित्येवं मन्यमानो निबध्नात्यात्मनात्मानं जालेनेव खचरः।",
+  tr:"ahaṃ so mamedam ity evaṃ manyamāno nibadhnāty ātmanātmānaṃ jāleneva khacaraḥ |",
+  en:"Thinking \"this is I\" and \"this is mine,\" a person binds himself by himself, like a bird caught in a net.",
+  note:"Nothing outside does the binding. The net is woven from two thoughts, \"I\" and \"mine\", which is why the remedy is understanding rather than escape.",
+  concepts:["ego"],tags:["ego","attachment","possessions","control","stuck","pride","ownership"]},
+ "chandogya-8-12-1":{up:"chandogya",ref:"Chandogya 8.12.1",
+  sa:"मघवन्मर्त्यं वा इदं शरीरमात्तं मृत्युना तदस्यामृतस्याशरीरस्यात्मनोऽधिष्ठानम्।",
+  tr:"maghavan martyaṃ vā idaṃ śarīram āttaṃ mṛtyunā tad asyāmṛtasyāśarīrasyātmano'dhiṣṭhānam |",
+  en:"Indra, this body is mortal, held in the grip of death. Yet it is the dwelling place of the Self, which is immortal and bodiless.",
+  note:"Prajapati's final teaching to Indra, after Indra has rejected, one by one, the body, the dreaming self and the self of deep sleep as candidates for the Self. Virochana, who stopped at the first answer, went home believing the body was the Self.",
+  concepts:["ego","atman-brahman"],tags:["ego","body","identity","aging","illness","death","who am I"]},
+ "sama-shanti":{up:"kena",ref:"Sama Veda peace invocation (Kena, Chandogya)",
+  sa:"ॐ आप्यायन्तु ममाङ्गानि वाक्प्राणश्चक्षुः श्रोत्रमथो बलमिन्द्रियाणि च सर्वाणि। सर्वं ब्रह्मौपनिषदम्॥",
+  tr:"oṃ āpyāyantu mamāṅgāni vāk prāṇaś cakṣuḥ śrotram atho balam indriyāṇi ca sarvāṇi | sarvaṃ brahmaupaniṣadam ||",
+  en:"May my limbs grow strong: my speech, breath, eyes, ears and strength, and all my senses. All is the Brahman of the Upanishads.",
+  note:"Fitting for the Kena, which asks what power lies behind the senses: the prayer first asks for the senses to be strong, then names their source.",
+  concepts:[],tags:["health","strength","prayer"]},
+ "rig-shanti":{up:"aitareya",ref:"Rig Veda peace invocation (Aitareya)",
+  sa:"ॐ वाङ्मे मनसि प्रतिष्ठिता मनो मे वाचि प्रतिष्ठितम्। आविराविर्म एधि॥",
+  tr:"oṃ vāṅ me manasi pratiṣṭhitā mano me vāci pratiṣṭhitam | āvir āvīr ma edhi ||",
+  en:"May my speech be rooted in my mind, and my mind in my speech. O self-luminous one, reveal yourself to me.",
+  note:"A prayer for integrity in the literal sense: that what one says and what one thinks be the same.",
+  concepts:[],tags:["honesty","integrity","speech","truth"]},
+ "kena-1-1":{up:"kena",ref:"Kena 1.1",
+  sa:"केनेषितं पतति प्रेषितं मनः केन प्राणः प्रथमः प्रैति युक्तः। केनेषितां वाचमिमां वदन्ति चक्षुः श्रोत्रं क उ देवो युनक्ति॥",
+  tr:"keneṣitaṃ patati preṣitaṃ manaḥ kena prāṇaḥ prathamaḥ praiti yuktaḥ | keneṣitāṃ vācam imāṃ vadanti cakṣuḥ śrotraṃ ka u devo yunakti ||",
+  en:"Willed by whom, sent by whom, does the mind go out to its objects? Yoked by whom does the first breath move? Willed by whom do people speak this speech? What god directs the eye and the ear?",
+  note:"The four questions cover the whole working person: mind, breath, speech and senses. The question is not what makes them work physically but what makes them aware.",
+  concepts:["atman-brahman"],tags:["who am I","consciousness","awareness","purpose"]},
+ "kena-1-2":{up:"kena",ref:"Kena 1.2",
+  sa:"श्रोत्रस्य श्रोत्रं मनसो मनो यद्वाचो ह वाचं स उ प्राणस्य प्राणः। चक्षुषश्चक्षुरतिमुच्य धीराः प्रेत्यास्माल्लोकादमृता भवन्ति॥",
+  tr:"śrotrasya śrotraṃ manaso mano yad vāco ha vācaṃ sa u prāṇasya prāṇaḥ | cakṣuṣaś cakṣur atimucya dhīrāḥ pretyāsmāl lokād amṛtā bhavanti ||",
+  en:"It is the ear of the ear, the mind of the mind, the speech of speech, the breath of breath, the eye of the eye. Letting go of these, the wise rise beyond this world and become immortal.",
+  note:"\"Ear of the ear\" means the hearing behind hearing: the awareness without which the ear would be a mechanism that registers sound for no one. \"Letting go\" means giving up the identification with the faculties, not the faculties themselves.",
+  concepts:["atman-brahman"],tags:["who am I","consciousness","death"]},
+ "kena-1-5":{up:"kena",ref:"Kena 1.5",
+  sa:"यद्वाचानभ्युदितं येन वागभ्युद्यते। तदेव ब्रह्म त्वं विद्धि नेदं यदिदमुपासते॥",
+  tr:"yad vācānabhyuditaṃ yena vāg abhyudyate | tad eva brahma tvaṃ viddhi nedaṃ yad idam upāsate ||",
+  en:"That which speech cannot express, but by which speech is expressed: know that alone as Brahman, not this that people worship here.",
+  note:"The same refrain is then repeated for mind, eye, ear and breath (1.6 to 1.9). Each time, Brahman is placed on the side of the knower, never the known.",
+  readings:{
+   advaita:"Any object of worship, however exalted, is Brahman seen through limiting conditions. Brahman in its own nature is the subject, the awareness that makes worship possible, and can never be its object.",
+   vishishta:"The verse distinguishes the supreme Brahman from the lesser things people mistake for the highest, such as the gods or the individual self, while Brahman remains the real object of devotion.",
+   dvaita:"Brahman, that is Vishnu, is distinct from and superior to the gods and powers people worship as if they were independent. It is beyond speech in the sense that no words fully capture it."},
+  concepts:["neti-neti"],tags:["worship","religion","prayer","god"]},
+ "kena-1-6":{up:"kena",ref:"Kena 1.6",
+  sa:"यन्मनसा न मनुते येनाहुर्मनो मतम्। तदेव ब्रह्म त्वं विद्धि नेदं यदिदमुपासते॥",
+  tr:"yan manasā na manute yenāhur mano matam | tad eva brahma tvaṃ viddhi nedaṃ yad idam upāsate ||",
+  en:"That which the mind cannot think, but by which, they say, the mind itself is known: know that alone as Brahman, not this that people worship here.",
+  concepts:["neti-neti","atman-brahman"],tags:["thinking","overthinking","mind","restless mind"]},
+ "kena-2-3":{up:"kena",ref:"Kena 2.3",
+  sa:"यस्यामतं तस्य मतं मतं यस्य न वेद सः। अविज्ञातं विजानतां विज्ञातमविजानताम्॥",
+  tr:"yasyāmataṃ tasya mataṃ mataṃ yasya na veda saḥ | avijñātaṃ vijānatāṃ vijñātam avijānatām ||",
+  en:"It is known to the one who knows it is beyond knowing; the one who thinks he has grasped it does not know it. It is not understood by those who claim to understand; it is understood by those who see that it cannot be grasped.",
+  note:"The paradox dissolves once you see the two senses of \"know\". The Self cannot be known as an object, the way you know a tree. It is known only as what you already are, the one doing the knowing.",
+  concepts:["neti-neti"],tags:["humility","certainty","knowledge","learning","pride"]},
+ "prashna-3-3":{up:"prashna",ref:"Prashna 3.3",
+  sa:"आत्मन एष प्राणो जायते। यथैषा पुरुषे छायैतस्मिन्नेतदाततं मनोकृतेनायात्यस्मिञ्छरीरे॥",
+  tr:"ātmana eṣa prāṇo jāyate | yathaiṣā puruṣe chāyaitasminn etad ātataṃ manokṛtenāyāty asmiñ charīre ||",
+  en:"This prana is born from the Self. As a shadow is cast by a person, so prana is spread out from the Self. It comes into this body through the workings of the mind.",
+  note:"The shadow image keeps the dependence one-way: a shadow cannot exist without the person, but the person does not depend on the shadow.",
+  concepts:["koshas"],tags:["breath","life","energy","health"]},
+ "prashna-4-2":{up:"prashna",ref:"Prashna 4.2",
+  sa:"यथा गार्ग्य मरीचयोऽर्कस्यास्तं गच्छतः सर्वा एतस्मिंस्तेजोमण्डल एकीभवन्ति। ताः पुनः पुनरुदयतः प्रचरन्त्येवं ह वै तत्सर्वं परे देवे मनस्येकीभवति॥",
+  tr:"yathā gārgya marīcayo'rkasyāstaṃ gacchataḥ sarvā etasmiṃs tejomaṇḍala ekībhavanti | tāḥ punaḥ punar udayataḥ pracaranty evaṃ ha vai tat sarvaṃ pare deve manasy ekībhavati ||",
+  en:"Gargya, as the rays of the setting sun all gather into its disc of light, and spread out again each time it rises, so in sleep all the senses gather into the mind, the highest god within.",
+  note:"Pippalada's answer to \"what sleeps in a person?\" The senses do not die each night; they are withdrawn into their source and sent out again in the morning.",
+  concepts:["turiya"],tags:["sleep","rest","dreams","insomnia","tired"]},
+ "prashna-5-2":{up:"prashna",ref:"Prashna 5.2",
+  sa:"एतद्वै सत्यकाम परं चापरं च ब्रह्म यदोङ्कारः। तस्माद्विद्वानेतेनैवायतनेनैकतरमन्वेति॥",
+  tr:"etad vai satyakāma paraṃ cāparaṃ ca brahma yad oṅkāraḥ | tasmād vidvān etenaivāyatanenaikataram anveti ||",
+  en:"Satyakama, this syllable Om is both the higher and the lower Brahman. So the one who knows it reaches either one through it.",
+  note:"The rest of the answer explains that meditation on one part of Om leads to the human world, on two parts to the heavenly worlds, and on all three to the supreme Person.",
+  concepts:["om"],tags:["om","meditation","prayer","death"]},
+ "mundaka-1-1-3":{up:"mundaka",ref:"Mundaka 1.1.3",
+  sa:"शौनको ह वै महाशालोऽङ्गिरसं विधिवदुपसन्नः पप्रच्छ। कस्मिन्नु भगवो विज्ञाते सर्वमिदं विज्ञातं भवतीति॥",
+  tr:"śaunako ha vai mahāśālo'ṅgirasaṃ vidhivad upasannaḥ papraccha | kasmin nu bhagavo vijñāte sarvam idaṃ vijñātaṃ bhavatīti ||",
+  en:"Shaunaka, a great householder, approached Angiras in the proper way and asked: Sir, what is that which, once known, makes all this known?",
+  note:"The same question Uddalaka puts to Shvetaketu in Chandogya 6.1.3. It is the question of a person who has learned many things and wants to know the one thing behind them.",
+  concepts:[],tags:["meaning","knowledge","learning","purpose","curiosity"]},
+ "mundaka-1-1-5":{up:"mundaka",ref:"Mundaka 1.1.5",
+  sa:"तत्रापरा ऋग्वेदो यजुर्वेदः सामवेदोऽथर्ववेदः शिक्षा कल्पो व्याकरणं निरुक्तं छन्दो ज्योतिषमिति। अथ परा यया तदक्षरमधिगम्यते॥",
+  tr:"tatrāparā ṛgvedo yajurvedaḥ sāmavedo'tharvavedaḥ śikṣā kalpo vyākaraṇaṃ niruktaṃ chando jyotiṣam iti | atha parā yayā tad akṣaram adhigamyate ||",
+  en:"Of these, the lower knowledge is the Rig Veda, the Yajur Veda, the Sama Veda and the Atharva Veda, with phonetics, ritual, grammar, etymology, metre and astronomy. The higher is that by which the imperishable is reached.",
+  note:"A bold move inside a Vedic text: it ranks the Vedas themselves as lower knowledge. Information about reality, however sacred, is distinguished from knowing reality directly.",
+  concepts:[],tags:["knowledge","education","learning","study","success"]},
+ "mundaka-1-2-12":{up:"mundaka",ref:"Mundaka 1.2.12",
+  sa:"परीक्ष्य लोकान्कर्मचितान्ब्राह्मणो निर्वेदमायान्नास्त्यकृतः कृतेन। तद्विज्ञानार्थं स गुरुमेवाभिगच्छेत्समित्पाणिः श्रोत्रियं ब्रह्मनिष्ठम्॥",
+  tr:"parīkṣya lokān karmacitān brāhmaṇo nirvedam āyān nāsty akṛtaḥ kṛtena | tad vijñānārthaṃ sa gurum evābhigacchet samitpāṇiḥ śrotriyaṃ brahmaniṣṭham ||",
+  en:"Having examined the worlds won by action, let the seeker grow dispassionate: the uncreated is not gained by what is done. To know it, let him go, fuel in hand, to a teacher learned in scripture and established in Brahman.",
+  note:"The reasoning is compact. Everything gained by action is produced, and whatever is produced eventually ends. So no amount of action can produce what is unproduced and eternal. That leaves knowledge, and knowledge needs a teacher.",
+  concepts:["shreyas-preyas"],tags:["achievement","success","career","ambition","teacher","burnout","emptiness"]},
+ "mundaka-2-2-4":{up:"mundaka",ref:"Mundaka 2.2.4",
+  sa:"प्रणवो धनुः शरो ह्यात्मा ब्रह्म तल्लक्ष्यमुच्यते। अप्रमत्तेन वेद्धव्यं शरवत्तन्मयो भवेत्॥",
+  tr:"praṇavo dhanuḥ śaro hy ātmā brahma tal lakṣyam ucyate | apramattena veddhavyaṃ śaravat tanmayo bhavet ||",
+  en:"Om is the bow, the self is the arrow, and Brahman is called the target. It must be struck by one who is undistracted. Like the arrow in the target, one becomes one with it.",
+  concepts:["om"],tags:["focus","concentration","meditation","distraction","goals"]},
+ "mundaka-3-1-1":{up:"mundaka",ref:"Mundaka 3.1.1",
+  sa:"द्वा सुपर्णा सयुजा सखाया समानं वृक्षं परिषस्वजाते। तयोरन्यः पिप्पलं स्वाद्वत्त्यनश्नन्नन्यो अभिचाकशीति॥",
+  tr:"dvā suparṇā sayujā sakhāyā samānaṃ vṛkṣaṃ pariṣasvajāte | tayor anyaḥ pippalaṃ svādv atty anaśnann anyo abhicākaśīti ||",
+  en:"Two birds, close companions, cling to the same tree. One of them eats the sweet fruit; the other, not eating, simply watches.",
+  note:"The verse first appears in the Rig Veda (1.164.20) and is repeated in the Shvetashvatara (4.6). The tree is the body; the fruit is the pleasure and pain that come from action.",
+  readings:{
+   advaita:"The two birds are the individual self, which enjoys and suffers, and the witness. The difference between them comes only from the limiting conditions of body and mind; in truth they are the one Self seen in two roles.",
+   vishishta:"The two birds are the individual self and the supreme Self dwelling within it as inner controller. They are inseparable companions but really distinct: one experiences results of action, the other does not.",
+   dvaita:"The two birds are two eternally distinct beings, the soul and the Lord (Hari). The verse is one of Madhva's main supports for real, permanent difference."},
+  gita:"Gita 13.22: the supreme Person in this body is called the witness, the one who permits, the sustainer and the experiencer.",
+  concepts:["two-birds"],tags:["observer","witness","pleasure","pain","suffering","stress"]},
+ "mundaka-3-1-2":{up:"mundaka",ref:"Mundaka 3.1.2",
+  sa:"समाने वृक्षे पुरुषो निमग्नोऽनीशया शोचति मुह्यमानः। जुष्टं यदा पश्यत्यन्यमीशमस्य महिमानमिति वीतशोकः॥",
+  tr:"samāne vṛkṣe puruṣo nimagno'nīśayā śocati muhyamānaḥ | juṣṭaṃ yadā paśyaty anyam īśam asya mahimānam iti vītaśokaḥ ||",
+  en:"On the same tree, the person sunk in it grieves, bewildered by its own helplessness. But when it sees the other, the Lord, content, and sees his greatness, its grief falls away.",
+  note:"Grief is tied to helplessness (anisha, \"not being the master\"). The cure is not more control over the fruit but a shift of attention to the other bird.",
+  concepts:["two-birds","ego"],tags:["helplessness","grief","sorrow","depression","control","anxiety"]},
+ "mundaka-3-1-6":{up:"mundaka",ref:"Mundaka 3.1.6",
+  sa:"सत्यमेव जयते नानृतं सत्येन पन्था विततो देवयानः।",
+  tr:"satyam eva jayate nānṛtaṃ satyena panthā vitato devayānaḥ |",
+  en:"Truth alone triumphs, not falsehood. By truth the path of the gods is laid out.",
+  note:"The first four words are India's national motto, inscribed beneath the national emblem.",
+  concepts:[],tags:["truth","honesty","integrity","lying","justice"]},
+ "mundaka-3-2-8":{up:"mundaka",ref:"Mundaka 3.2.8",
+  sa:"यथा नद्यः स्यन्दमानाः समुद्रेऽस्तं गच्छन्ति नामरूपे विहाय। तथा विद्वान्नामरूपाद्विमुक्तः परात्परं पुरुषमुपैति दिव्यम्॥",
+  tr:"yathā nadyaḥ syandamānāḥ samudre'staṃ gacchanti nāmarūpe vihāya | tathā vidvān nāmarūpād vimuktaḥ parāt paraṃ puruṣam upaiti divyam ||",
+  en:"As flowing rivers disappear into the ocean, leaving behind name and form, so the knower, freed from name and form, reaches the divine Person beyond the highest.",
+  readings:{
+   advaita:"The rivers really do become the ocean: once name and form drop away, nothing separate remains. Liberation is the end of the appearance of separateness.",
+   vishishta:"The liberated self reaches Brahman and shares its bliss, but remains an individual self. \"Leaving name and form\" means leaving the body and karma, not ceasing to exist as a self.",
+   dvaita:"Madhva's tradition notes that river water entering the ocean remains distinct water. The liberated soul reaches the Lord and enjoys bliss in his presence, still distinct and dependent."},
+  concepts:["atman-brahman"],tags:["death","identity","ego","liberation"]},
+ "taittiriya-1-11":{up:"taittiriya",ref:"Taittiriya 1.11 (selections)",
+  sa:"सत्यं वद। धर्मं चर। स्वाध्यायान्मा प्रमदः। … मातृदेवो भव। पितृदेवो भव। आचार्यदेवो भव। अतिथिदेवो भव।",
+  tr:"satyaṃ vada | dharmaṃ cara | svādhyāyān mā pramadaḥ | … mātṛdevo bhava | pitṛdevo bhava | ācāryadevo bhava | atithidevo bhava |",
+  en:"Speak the truth. Practise dharma. Do not neglect your study. … Let your mother be a god to you. Let your father be a god to you. Let your teacher be a god to you. Let your guest be a god to you.",
+  note:"The teacher's parting words to students leaving after their studies, the oldest graduation address on record. \"Atithi devo bhava\" (the guest is god) is now the slogan of India's tourism campaign.",
+  concepts:[],tags:["ethics","parents","family","teacher","students","graduation","guests","hospitality","honesty"]},
+ "taittiriya-2-1":{up:"taittiriya",ref:"Taittiriya 2.1",
+  sa:"ब्रह्मविदाप्नोति परम्। … सत्यं ज्ञानमनन्तं ब्रह्म।",
+  tr:"brahmavid āpnoti param | … satyaṃ jñānam anantaṃ brahma |",
+  en:"The knower of Brahman reaches the highest. … Brahman is truth, knowledge, the infinite.",
+  note:"Shankara explains that each word works by excluding something: \"truth\" excludes whatever changes, \"knowledge\" excludes whatever is inert, and \"infinite\" excludes whatever is limited.",
+  readings:{
+   advaita:"These are not qualities Brahman has but pointers to what it is (svarupa lakshana). Each word cancels a wrong idea, leaving pure, unlimited consciousness.",
+   vishishta:"These are real, positive qualities of Brahman, who possesses infinite auspicious attributes. Brahman is the one who is truly real, truly knowing and unlimited.",
+   dvaita:"These are genuine attributes of Vishnu, inseparable from him, describing his complete and independent nature."},
+  concepts:["koshas","atman-brahman"],tags:["truth","god","reality","meaning"]},
+ "taittiriya-2-9":{up:"taittiriya",ref:"Taittiriya 2.9",
+  sa:"यतो वाचो निवर्तन्ते अप्राप्य मनसा सह। आनन्दं ब्रह्मणो विद्वान् न बिभेति कुतश्चन॥",
+  tr:"yato vāco nivartante aprāpya manasā saha | ānandaṃ brahmaṇo vidvān na bibheti kutaścana ||",
+  en:"That from which words turn back, together with the mind, without reaching it: one who knows that bliss of Brahman fears nothing at all.",
+  concepts:["neti-neti","koshas"],tags:["fear","anxiety","courage","joy","happiness"]},
+ "taittiriya-3-1":{up:"taittiriya",ref:"Taittiriya 3.1",
+  sa:"यतो वा इमानि भूतानि जायन्ते। येन जातानि जीवन्ति। यत्प्रयन्त्यभिसंविशन्ति। तद्विजिज्ञासस्व। तद्ब्रह्मेति॥",
+  tr:"yato vā imāni bhūtāni jāyante | yena jātāni jīvanti | yat prayanty abhisaṃviśanti | tad vijijñāsasva | tad brahmeti ||",
+  en:"That from which these beings are born, that by which, once born, they live, that into which they enter when they depart: seek to know that. That is Brahman.",
+  note:"Varuna's answer to his son Bhrigu. It defines Brahman by what it does (origin, support and end of everything) rather than by what it looks like. The Brahma Sutra (1.1.2) builds directly on this definition.",
+  concepts:["koshas"],tags:["meaning","origin","god","inquiry","learning"]},
+ "taittiriya-3-6":{up:"taittiriya",ref:"Taittiriya 3.6",
+  sa:"आनन्दो ब्रह्मेति व्यजानात्। आनन्दाद्ध्येव खल्विमानि भूतानि जायन्ते।",
+  tr:"ānando brahmeti vyajānāt | ānandād dhy eva khalv imāni bhūtāni jāyante |",
+  en:"He understood that bliss is Brahman. For it is from bliss that these beings are born, by bliss that they live, and into bliss that they return.",
+  note:"The end of Bhrigu's inquiry. This is the only time Varuna does not send him back.",
+  concepts:["koshas"],tags:["joy","happiness","bliss","meaning"]},
+ "aitareya-1-1-1":{up:"aitareya",ref:"Aitareya 1.1.1",
+  sa:"आत्मा वा इदमेक एवाग्र आसीत्। नान्यत्किञ्चन मिषत्। स ईक्षत लोकान्नु सृजा इति॥",
+  tr:"ātmā vā idam eka evāgra āsīt | nānyat kiñcana miṣat | sa īkṣata lokān nu sṛjā iti ||",
+  en:"In the beginning this was the Self alone, one only. Nothing else so much as blinked. It thought: let me create worlds.",
+  concepts:["atman-brahman"],tags:["creation","origin","universe","beginning"]},
+ "aitareya-3-1":{up:"aitareya",ref:"Aitareya 3.1",
+  sa:"कोऽयमात्मेति वयमुपास्महे। कतरः स आत्मा।",
+  tr:"ko'yam ātmeti vayam upāsmahe | kataraḥ sa ātmā |",
+  en:"Who is this one we worship as the Self? Which one is the Self? Is it that by which one sees, hears, smells, speaks, and tells the sweet from the not sweet?",
+  note:"The text lists the faculties one by one and then declares all of them to be names of one thing, consciousness. The movement is from many functions to their single source.",
+  concepts:["atman-brahman"],tags:["who am I","identity","self","consciousness"]},
+ "aitareya-3-3":{up:"aitareya",ref:"Aitareya 3.3",
+  sa:"प्रज्ञानेत्रो लोकः प्रज्ञा प्रतिष्ठा प्रज्ञानं ब्रह्म॥",
+  tr:"prajñānetro lokaḥ prajñā pratiṣṭhā prajñānaṃ brahma ||",
+  en:"The world is guided by consciousness; consciousness is its foundation. Consciousness is Brahman.",
+  note:"The great saying of the Rig Veda. It is the definition among the four great sayings: it tells you what Brahman is by pointing to the knowing present in every experience.",
+  concepts:["atman-brahman"],tags:["consciousness","awareness","who am I","reality"]},
+ "chandogya-3-14-1":{up:"chandogya",ref:"Chandogya 3.14.1",
+  sa:"सर्वं खल्विदं ब्रह्म तज्जलानिति शान्त उपासीत।",
+  tr:"sarvaṃ khalv idaṃ brahma tajjalān iti śānta upāsīta |",
+  en:"All this is indeed Brahman. Calmly, one should meditate on it as \"tajjalan\": that from which it is born, into which it dissolves, and by which it breathes.",
+  note:"Tajjalan is a word coined from three verb roots: ja (to be born), la (to dissolve) and an (to breathe). This is the opening of the teaching of the sage Shandilya.",
+  concepts:["atman-brahman"],tags:["meditation","peace","calm","god","everything"]},
+ "chandogya-6-1-4":{up:"chandogya",ref:"Chandogya 6.1.4",
+  sa:"यथा सोम्यैकेन मृत्पिण्डेन सर्वं मृन्मयं विज्ञातं स्याद्वाचारम्भणं विकारो नामधेयं मृत्तिकेत्येव सत्यम्॥",
+  tr:"yathā somyaikena mṛtpiṇḍena sarvaṃ mṛnmayaṃ vijñātaṃ syād vācārambhaṇaṃ vikāro nāmadheyaṃ mṛttikety eva satyam ||",
+  en:"My dear, just as by knowing one lump of clay everything made of clay is known, since every change is only a name, a matter of words, and the truth is that it is clay...",
+  note:"This verse is the textual root of one of the biggest debates in Vedanta: are the world's forms real changes of Brahman, or only appearances on it?",
+  readings:{
+   advaita:"The forms are names superimposed on one unchanging reality (vivarta). The pot adds nothing to the clay but a name and a shape. So too the world adds nothing real to Brahman: Brahman appears as the world without changing.",
+   vishishta:"The pots are real transformations of the clay (parinama). Brahman, with the world as its body, really becomes the world, while its own essential nature stays flawless and unchanged.",
+   dvaita:"The example teaches dependence: the products depend entirely on their material cause, so knowing the cause gives knowledge of them. The world is real and its difference from the Lord is real."},
+  concepts:["maya"],tags:["change","appearance","reality","illusion","learning"]},
+ "chandogya-6-2-1":{up:"chandogya",ref:"Chandogya 6.2.1",
+  sa:"सदेव सोम्येदमग्र आसीदेकमेवाद्वितीयम्।",
+  tr:"sad eva somyedam agra āsīd ekam evādvitīyam |",
+  en:"In the beginning, my dear, this was Being alone, one only, without a second.",
+  note:"\"One without a second\" (ekam evadvitiyam) is among the phrases most often quoted by Advaita teachers.",
+  concepts:["atman-brahman"],tags:["creation","beginning","universe","oneness"]},
+ "chandogya-6-8-7":{up:"chandogya",ref:"Chandogya 6.8.7",
+  sa:"स य एषोऽणिमैतदात्म्यमिदं सर्वं तत्सत्यं स आत्मा तत्त्वमसि श्वेतकेतो",
+  tr:"sa ya eṣo'ṇimaitad ātmyam idaṃ sarvaṃ tat satyaṃ sa ātmā tat tvam asi śvetaketo",
+  en:"That which is the subtlest essence: this whole world has that as its Self. That is the truth. That is the Self. You are That, Shvetaketu.",
+  concepts:["atman-brahman"],tags:["who am I","identity","self","worth","belonging","oneness"]},
+ "chandogya-7-23-1":{up:"chandogya",ref:"Chandogya 7.23.1",
+  sa:"यो वै भूमा तत्सुखं नाल्पे सुखमस्ति भूमैव सुखम्।",
+  tr:"yo vai bhūmā tat sukhaṃ nālpe sukham asti bhūmaiva sukham |",
+  en:"That which is infinite is happiness. There is no happiness in the small. Only the infinite is happiness.",
+  note:"Sanatkumara's answer to Narada, who had mastered every branch of learning and still said, \"I know only the words; I do not know the Self, and so I am in sorrow.\"",
+  concepts:["purnam"],tags:["happiness","joy","satisfaction","not enough","sorrow","wanting","greed"]},
+ "brihad-1-3-28":{up:"brihadaranyaka",ref:"Brihadaranyaka 1.3.28",
+  sa:"असतो मा सद्गमय। तमसो मा ज्योतिर्गमय। मृत्योर्मामृतं गमय॥",
+  tr:"asato mā sad gamaya | tamaso mā jyotir gamaya | mṛtyor mā'mṛtaṃ gamaya ||",
+  en:"From the unreal lead me to the real. From darkness lead me to light. From death lead me to immortality.",
+  note:"Originally a chant sung during the Soma sacrifice. The text itself explains that all three lines mean the same thing: the unreal and darkness are death, and the real and light are immortality.",
+  concepts:[],tags:["prayer","hope","darkness","depression","confusion","death","fear"]},
+ "brihad-1-4-10":{up:"brihadaranyaka",ref:"Brihadaranyaka 1.4.10",
+  sa:"ब्रह्म वा इदमग्र आसीत्तदात्मानमेवावेत्। अहं ब्रह्मास्मीति। तस्मात्तत्सर्वमभवत्।",
+  tr:"brahma vā idam agra āsīt tad ātmānam evāvet | ahaṃ brahmāsmīti | tasmāt tat sarvam abhavat |",
+  en:"In the beginning this was Brahman. It knew only itself: \"I am Brahman.\" From that it became all. Whoever among gods, sages or humans awakened to this became that.",
+  note:"The great saying of the Yajur Veda. The text adds a pointed remark: one who worships a god as other than himself, thinking \"he is one and I am another\", does not know.",
+  readings:{
+   advaita:"A literal statement of identity. The knowledge \"I am Brahman\" does not make you into something new; it removes the ignorance that made you seem limited.",
+   vishishta:"\"I\" ultimately refers to Brahman as the inner Self of the speaker, just as a word for a body can refer to the person who lives in it. Brahman and the individual remain distinct.",
+   dvaita:"Madhva's tradition reads the statement as referring to the Lord, or as expressing that the soul exists in and depends wholly on Brahman, never as identity."},
+  concepts:["atman-brahman"],tags:["who am I","identity","self","confidence","worth"]},
+ "brihad-2-3-6":{up:"brihadaranyaka",ref:"Brihadaranyaka 2.3.6",
+  sa:"अथात आदेशो नेति नेति न ह्येतस्मादिति नेत्यन्यत्परमस्ति।",
+  tr:"athāta ādeśo neti neti na hy etasmād iti nety anyat param asti |",
+  en:"Now, therefore, the teaching: \"not this, not this.\" For there is nothing higher than this \"not this\".",
+  concepts:["neti-neti"],tags:["who am I","identity","ego","labels"]},
+ "brihad-2-4-5":{up:"brihadaranyaka",ref:"Brihadaranyaka 2.4.5 (selections)",
+  sa:"न वा अरे पत्युः कामाय पतिः प्रियो भवत्यात्मनस्तु कामाय पतिः प्रियो भवति। … आत्मा वा अरे द्रष्टव्यः श्रोतव्यो मन्तव्यो निदिध्यासितव्यः।",
+  tr:"na vā are patyuḥ kāmāya patiḥ priyo bhavaty ātmanas tu kāmāya patiḥ priyo bhavati | … ātmā vā are draṣṭavyaḥ śrotavyo mantavyo nididhyāsitavyaḥ |",
+  en:"It is not for love of the husband, my dear, that a husband is dear, but for love of the Self. … The Self, my dear, is what should be seen, heard, reflected on and deeply meditated upon.",
+  note:"Yajnavalkya to Maitreyi. This is not cynicism about love. The point is that what we love in anyone is the Self, the one reality shining in them. The last line gives Advaita its three-step method: hearing (shravana), reflection (manana) and meditation (nididhyasana).",
+  concepts:["atman-brahman"],tags:["love","marriage","relationships","attachment","family","loneliness"]},
+ "brihad-2-4-14":{up:"brihadaranyaka",ref:"Brihadaranyaka 2.4.14",
+  sa:"येनेदं सर्वं विजानाति तं केन विजानीयात्। विज्ञातारमरे केन विजानीयात्॥",
+  tr:"yenedaṃ sarvaṃ vijānāti taṃ kena vijānīyāt | vijñātāram are kena vijānīyāt ||",
+  en:"By what would one know that by which all this is known? By what, my dear, would one know the knower?",
+  note:"The eye cannot see itself; the knower cannot become one of its own objects. This is the logic behind \"not this, not this\".",
+  concepts:["neti-neti"],tags:["consciousness","who am I","awareness","knowledge"]},
+ "brihad-5-2-3":{up:"brihadaranyaka",ref:"Brihadaranyaka 5.2.3",
+  sa:"तदेतदेवैषा दैवी वागनुवदति स्तनयित्नुर्द द द इति दाम्यत दत्त दयध्वमिति।",
+  tr:"tad etad evaiṣā daivī vāg anuvadati stanayitnur da da da iti dāmyata datta dayadhvam iti |",
+  en:"The divine voice of the thunder repeats it: Da! Da! Da! Be self-controlled. Give. Be compassionate.",
+  note:"Prajapati speaks the single syllable \"da\" to gods, humans and demons, and each hears what they most need. The gods, given to pleasure, hear \"control yourselves\". Humans, given to greed, hear \"give\". The demons, given to cruelty, hear \"be compassionate\". T. S. Eliot used the three words at the end of The Waste Land.",
+  concepts:["shreyas-preyas"],tags:["ethics","generosity","compassion","self-control","greed","anger","cruelty","charity"]},
+ "shvet-1-1":{up:"shvetashvatara",ref:"Shvetashvatara 1.1",
+  sa:"ब्रह्मवादिनो वदन्ति। किं कारणं ब्रह्म कुतः स्म जाता जीवाम केन क्व च सम्प्रतिष्ठाः।",
+  tr:"brahmavādino vadanti | kiṃ kāraṇaṃ brahma kutaḥ sma jātā jīvāma kena kva ca sampratiṣṭhāḥ |",
+  en:"Those who discuss Brahman ask: What is the cause? Is it Brahman? From where are we born? By what do we live? On what do we finally rest?",
+  concepts:[],tags:["meaning","origin","purpose","questions","doubt"]},
+ "shvet-3-8":{up:"shvetashvatara",ref:"Shvetashvatara 3.8",
+  sa:"वेदाहमेतं पुरुषं महान्तमादित्यवर्णं तमसः परस्तात्। तमेव विदित्वाति मृत्युमेति नान्यः पन्था विद्यतेऽयनाय॥",
+  tr:"vedāham etaṃ puruṣaṃ mahāntam ādityavarṇaṃ tamasaḥ parastāt | tam eva viditvāti mṛtyum eti nānyaḥ panthā vidyate'yanāya ||",
+  en:"I know this great Person, radiant as the sun, beyond all darkness. Only by knowing him does one pass beyond death; there is no other path to go.",
+  gita:"Gita 8.9 uses the same phrase, \"radiant as the sun, beyond darkness\" (adityavarnam tamasah parastat).",
+  concepts:[],tags:["death","fear of death","darkness","hope","god"]},
+ "shvet-4-10":{up:"shvetashvatara",ref:"Shvetashvatara 4.10",
+  sa:"मायां तु प्रकृतिं विद्यान्मायिनं तु महेश्वरम्। तस्यावयवभूतैस्तु व्याप्तं सर्वमिदं जगत्॥",
+  tr:"māyāṃ tu prakṛtiṃ vidyān māyinaṃ tu maheśvaram | tasyāvayavabhūtais tu vyāptaṃ sarvam idaṃ jagat ||",
+  en:"Know nature to be maya, and the great Lord to be the wielder of maya. This whole world is filled with beings that are parts of him.",
+  note:"One of the earliest uses of the word maya for the world as a whole, and the textual anchor for Advaita's later doctrine of maya.",
+  readings:{
+   advaita:"Nature is an appearance projected by the Lord's power. From the standpoint of Brahman it is not ultimately real: it neither exists in its own right nor is it simply nothing.",
+   vishishta:"Maya here means the Lord's wondrous creative power. Nature (prakriti) is real and is part of the Lord's body; \"maya\" points to how marvellous it is, not to illusion.",
+   dvaita:"Maya refers to the Lord's will and power by which he governs nature. The world is entirely real and entirely dependent on him."},
+  concepts:["maya"],tags:["illusion","reality","god","nature","appearance"]},
+ "shvet-6-11":{up:"shvetashvatara",ref:"Shvetashvatara 6.11",
+  sa:"एको देवः सर्वभूतेषु गूढः सर्वव्यापी सर्वभूतान्तरात्मा। कर्माध्यक्षः सर्वभूताधिवासः साक्षी चेता केवलो निर्गुणश्च॥",
+  tr:"eko devaḥ sarvabhūteṣu gūḍhaḥ sarvavyāpī sarvabhūtāntarātmā | karmādhyakṣaḥ sarvabhūtādhivāsaḥ sākṣī cetā kevalo nirguṇaś ca ||",
+  en:"One God, hidden in all beings, all-pervading, the inner Self of all beings, overseer of action, dwelling in all beings: the witness, pure consciousness, alone and beyond all qualities.",
+  readings:{
+   advaita:"\"Witness\" and \"beyond all qualities\" (nirguna) describe Brahman in its own nature. The qualities attributed to God belong to Brahman as seen through maya.",
+   vishishta:"Nirguna here means free of all bad or limiting qualities, not without qualities. The Lord has infinite auspicious qualities and is the inner Self of all.",
+   dvaita:"Nirguna means free of the three qualities of nature (sattva, rajas and tamas). The Lord is the independent overseer and witness of all souls."},
+  concepts:["two-birds","atman-brahman"],tags:["god","witness","loneliness","oneness","presence"]},
+ "shvet-6-23":{up:"shvetashvatara",ref:"Shvetashvatara 6.23",
+  sa:"यस्य देवे परा भक्तिर्यथा देवे तथा गुरौ। तस्यैते कथिता ह्यर्थाः प्रकाशन्ते महात्मनः॥",
+  tr:"yasya deve parā bhaktir yathā deve tathā gurau | tasyaite kathitā hy arthāḥ prakāśante mahātmanaḥ ||",
+  en:"To the great soul who has supreme devotion to God, and to the teacher as to God, these teachings, once spoken, shine out.",
+  note:"The closing verse, and the first use of the word bhakti (devotion) in the principal Upanishads.",
+  concepts:[],tags:["devotion","faith","teacher","bhakti","love of god"]},
+ "maitri-6-18":{up:"maitri",ref:"Maitri 6.18",
+  sa:"प्राणायामः प्रत्याहारो ध्यानं धारणा तर्कः समाधिः षडङ्ग इत्युच्यते योगः।",
+  tr:"prāṇāyāmaḥ pratyāhāro dhyānaṃ dhāraṇā tarkaḥ samādhiḥ ṣaḍaṅga ity ucyate yogaḥ |",
+  en:"Breath control, withdrawal of the senses, meditation, concentration, reasoning and absorption: this is called the six-limbed yoga.",
+  note:"Compare Patanjali's later eight limbs (Yoga Sutra 2.29), which add ethical restraints, observances and posture, and leave out reasoning (tarka). Including reasoning as a limb of yoga is distinctive of the Maitri.",
+  concepts:["chariot"],tags:["meditation","yoga","breath","focus","practice"]},
+ "maitri-6-34":{up:"maitri",ref:"Maitri 6.34 (selections)",
+  sa:"मन एव मनुष्याणां कारणं बन्धमोक्षयोः। बन्धाय विषयासक्तं मुक्त्यै निर्विषयं स्मृतम्॥ … यच्चित्तस्तन्मयो भवति गुह्यमेतत्सनातनम्।",
+  tr:"mana eva manuṣyāṇāṃ kāraṇaṃ bandhamokṣayoḥ | bandhāya viṣayāsaktaṃ muktyai nirviṣayaṃ smṛtam || … yac cittas tanmayo bhavati guhyam etat sanātanam |",
+  en:"The mind alone is the cause of bondage and of liberation for human beings. Attached to objects, it binds; free of objects, it liberates. … What one's mind dwells on, that one becomes: this is the eternal secret.",
+  gita:"Gita 6.5 and 6.6: lift yourself by yourself; the mind is the friend of the self and also its enemy.",
+  concepts:["chariot"],tags:["mind","thoughts","habits","addiction","attachment","restless mind","negative thinking","self-control","overthinking"]},
+};
+
+const MAHAVAKYAS = [
+ {sa:"प्रज्ञानं ब्रह्म",tr:"prajñānaṃ brahma",en:"Consciousness is Brahman",src:"Aitareya Upanishad 3.3",veda:"Rig Veda",role:"Definition (lakshana vakya)",
+  why:"It answers \"what is Brahman?\" by pointing to what you already know most intimately: the knowing in every experience."},
+ {sa:"अहं ब्रह्मास्मि",tr:"ahaṃ brahmāsmi",en:"I am Brahman",src:"Brihadaranyaka Upanishad 1.4.10",veda:"Shukla Yajur Veda",role:"Realization (anubhava vakya)",
+  why:"The first-person statement of the one who has understood. The text says whoever knows \"I am Brahman\" becomes all this; even the gods cannot prevent it, since he has become their own Self."},
+ {sa:"तत्त्वमसि",tr:"tat tvam asi",en:"You are That",src:"Chandogya Upanishad 6.8.7 (repeated through 6.16)",veda:"Sama Veda",role:"Instruction (upadesha vakya)",
+  why:"The teacher's statement to the student. Uddalaka says it nine times to his son, each time after a different illustration: clay and pots, rivers and the ocean, salt dissolved in water, the seed of the banyan."},
+ {sa:"अयमात्मा ब्रह्म",tr:"ayam ātmā brahma",en:"This Self is Brahman",src:"Mandukya Upanishad 2",veda:"Atharva Veda",role:"Contemplation (anusandhana vakya)",
+  why:"\"This\" points to the Self as immediately present, here and now, as the material for reflection and meditation."}
+];
+
+const TTA_READINGS = {
+ advaita:"\"That\" means Brahman, the all-knowing cause of the world. \"You\" means Shvetaketu, a limited person. Taken literally they contradict each other, so the tradition uses a method called bhaga-tyaga lakshana: drop the conflicting qualifiers on both sides (all-knowing versus limited) and keep what they share, which is pure consciousness. The standard example is seeing an old acquaintance and saying \"This is that Devadatta\": you drop \"then, there\" and \"now, here\" and keep the same person. The identity is strict.",
+ vishishta:"Ramanuja uses co-reference (samanadhikaranya): two words can refer to one thing under two aspects. Because Brahman is the inner Self of every individual, and the individual is its body, \"you\" can refer ultimately to Brahman as embodied in you. This is identity of the body with the one who ensouls it, which keeps a real difference between the individual and Brahman.",
+ dvaita:"Madhva's school reads the Sanskrit join differently: \"sa atma atat tvam asi\", \"that is the Self; you are not That\". It also reads the sentence as expressing dependence or similarity rather than identity. Each of Uddalaka's illustrations is then taken as showing difference: rivers entering the ocean, for example, do not stop being distinct waters."
+};
+
+VERSES["chandogya-6-8-7"].readings = TTA_READINGS;
+
+const CONCEPTS = [
+ {id:"atman-brahman",name:"Atman and Brahman",sa:"आत्मा · ब्रह्म",
+  short:"The Self within and the reality behind everything are one and the same.",
+  body:["Atman is what you are at the deepest level: not the body, not the thoughts, but the awareness in which these appear. Brahman is the ground of the entire universe, that from which everything comes, in which it lives and into which it returns (Taittiriya 3.1).",
+        "The central claim of the Upanishads, and the core of Advaita, is that these are not two. The four great sayings all state it from different angles.",
+        "Why it matters: if the identity holds, then the search for meaning, safety and completeness outside yourself is aimed in the wrong direction, because what you are looking for is what you are."],
+  how:"The argument works by elimination. Anything you can observe (body, sensations, thoughts, emotions) is an object to you, so it cannot be you, the observer. What remains when every object is set aside is pure awareness. The texts then argue that this awareness has no boundaries of its own: boundaries belong to objects. Something without boundaries cannot be one thing among many, so it must be the one reality.",
+  verses:["mandukya-2","chandogya-6-8-7","brihad-1-4-10","aitareya-3-3","kena-1-2","isha-6","katha-1-2-18"],
+  gita:"Gita 13.2: \"Know me as the knower of the field in all fields.\""},
+ {id:"turiya",name:"The Four States and Turiya",sa:"तुरीय",
+  short:"Waking, dreaming, deep sleep, and the awareness present in all three.",
+  body:["The Mandukya analyses every human life into three states. In waking we know an outer world through the senses. In dreaming the mind produces its own world. In dreamless sleep there are no objects at all, yet we wake and say \"I slept well\", which suggests something was present.",
+        "Turiya, literally \"the fourth\", is not a fourth state. It is the constant that witnesses all three. States come and go; the awareness that knows their coming and going does not."],
+  how:"The reasoning is a test of what is real: whatever is present in some states and absent in others is passing. The waking world disappears in dream; the dream world disappears on waking; both disappear in deep sleep. Only awareness is never absent, since even the absence of objects in sleep is reported afterwards. So awareness passes the test and the states do not.",
+  interactive:"states",
+  verses:["mandukya-7","mandukya-2","prashna-4-2"],
+  gita:"Gita 2.69: \"What is night for all beings, in that the self-controlled one is awake.\""},
+ {id:"om",name:"Om (AUM)",sa:"ॐ",
+  short:"The sacred syllable as a map of all experience.",
+  body:["Om is the most sacred sound in the Vedic tradition, chanted before and after recitation. The Mandukya turns it into a teaching device by breaking it into its parts: A, U and M.",
+        "A corresponds to waking, U to dreaming, M to deep sleep. The silence after the chant, which is soundless (amatra), corresponds to Turiya (verses 8 to 12)."],
+  how:"Chanting Om becomes a guided contemplation. The sound moves from the open A at the back of the throat, through U, to the closed M, and then into silence. This mirrors the movement from outward experience, to inward experience, to the absence of experience, and then to what was there all along. The practice is meant to let the meditator notice the silence as the background of the sound.",
+  verses:["mandukya-1","prashna-5-2","mundaka-2-2-4"],
+  gita:"Gita 8.13: one who departs uttering Om, the one-syllabled Brahman, reaches the supreme goal."},
+ {id:"chariot",name:"The Chariot of the Self",sa:"रथ कल्पना",
+  short:"Self as rider, body as chariot, intellect as driver, mind as reins, senses as horses.",
+  body:["Katha 1.3.3 to 1.3.9 gives one of the most influential images in Indian thought. The senses, like horses, run toward their objects. The mind is the reins: it can be slack or firm. The intellect (buddhi) is the driver who decides where to go. The Self is the passenger, the one for whom the whole journey exists.",
+        "If the driver is unwise and the reins slack, the horses go wild and the chariot never reaches its destination (1.3.5 to 1.3.8). If the driver is skilful and the reins firm, the journey reaches \"the highest abode of Vishnu\" (1.3.9)."],
+  how:"The image locates where control actually happens. The horses (senses) cannot be blamed for running; that is their nature. The reins (mind) only transmit. Responsibility sits with the driver, the faculty of discernment. So the practical teaching is to train discernment, which then steadies the mind, which then guides the senses, rather than trying to suppress the senses directly.",
+  interactive:"chariot",
+  verses:["katha-1-3-3","katha-1-3-4","maitri-6-34"],
+  gita:"Gita 2.67 and 3.42: the senses carry the mind away like wind carries a boat; the senses are high, the mind higher, the intellect higher still, and the Self highest."},
+ {id:"ego",name:"The Ego (Ahamkara)",sa:"अहङ्कार",
+  short:"The small \"I\" that says \"I am this, and this is mine\", mistaken for the real Self.",
+  body:["The word ahamkara, literally \"the I-maker\", belongs mostly to later texts such as the Gita and Shankara's commentaries. The Upanishads instead show the ego at work through stories and images. Taken together, they distinguish two \"I\"s: the small \"I\" that identifies with body, mind and history and says \"this is mine\", and the \"I\" of \"I am Brahman\". The teaching is about not confusing the first with the second.",
+        "The Brihadaranyaka (1.4.1–2) describes the ego's birth. The Self, alone, says \"I am\", and immediately feels afraid, until it realises there is no second to fear. The ego is the \"I\" set against an \"other\", and fear, craving and loss all follow from that split.",
+        "Each text catches the ego in a different form: possessiveness (Isha 1: \"whose, after all, is wealth?\"), pride in borrowed powers (the gods in the Kena), helpless grief (the eating bird in Mundaka 3.1.2), and self-made bondage (Maitri 3.2: \"this is I, this is mine\", like a bird in a net). In the Chandogya (chapter 8), Indra and Virochana show that the ego is layered: Virochana stops at \"the body is the Self\", while Indra is led past the body, the dreaming mind and deep sleep. The Taittiriya's fourth sheath, the sense \"I am the knower and the doer\", is roughly what we now call the ego.",
+        "The schools differ on how far the correction goes. Advaita holds that the individual \"I\" itself is finally one with Brahman. Ramanuja agrees that identifying with the body, pride and the sense of \"mine\" must go, but argues that the \"I\" of the individual self is real and eternal and remains in liberation, as a self that knows and serves the Lord. On his view what is removed is the ego's false independence, not the \"I\"."],
+  how:"The key argument comes from deep sleep (Mandukya 5 and 7). In dreamless sleep the ego vanishes completely: no \"I\", no \"mine\", no story. Yet on waking you say, \"I slept well,\" so something was present to register that rest. The ego comes and goes; awareness does not. So the ego cannot be what you most fundamentally are. The Upanishads therefore do not tell you to fight or destroy the ego, since \"I will get rid of my ego\" is the ego talking. They treat it as mistaken identity, like a rope taken for a snake: you do not kill the snake, you bring a lamp. Advaita uses the image of red-hot iron. The iron seems to glow and burn, but the light and heat belong to the fire. In the same way, the ego seems conscious, but its awareness is borrowed from the Self. The methods that follow are all forms of seeing clearly: discrimination (Katha), \"not this, not this\" (Brihadaranyaka), Bhrigu's inquiry through the layers of the person (Taittiriya), and hearing, reflection and meditation (Brihadaranyaka 2.4.5).",
+  verses:["brihad-1-4-1","maitri-3-2","chandogya-8-12-1","mundaka-3-1-2","isha-1","katha-1-3-4"],
+  gita:"Gita 3.27: all actions are performed by the qualities of nature, but one whose mind is deluded by ego thinks, \"I am the doer.\""},
+ {id:"shreyas-preyas",name:"The Good and the Pleasant",sa:"श्रेयस् · प्रेयस्",
+  short:"Every choice is between what is truly good and what merely feels good.",
+  body:["Yama's first lesson. Shreyas is the good: what leads to lasting wellbeing and freedom. Preyas is the pleasant: what gratifies now. They are not always opposed, but when they diverge, the wise choose the good.",
+        "This is not presented as abstract ethics. It is the hinge of the whole Katha story: Nachiketa proves himself ready by turning down every pleasant offer Yama makes."],
+  how:"The key word is vivinakti, \"distinguishes\". The two arrive mixed together (samparitya, \"come around together\"), so the first skill is noticing that they are two different things at all. Only then can one choose. The dull person is not described as evil, only as choosing for \"getting and keeping\" (yoga-kshema), that is, for security and gain.",
+  verses:["katha-1-2-2","mundaka-1-2-12","brihad-5-2-3"],
+  gita:"Gita 18.37 and 18.38: what is like poison at first but nectar in the end is sattvic; what is nectar at first and poison in the end is rajasic."},
+ {id:"purnam",name:"Purnam: Fullness",sa:"पूर्णम्",
+  short:"Take the whole from the whole, and the whole remains.",
+  body:["The peace invocation of the Isha (and the Brihadaranyaka, 5.1.1) states that the unseen reality is full, the visible world is full, and drawing one from the other leaves the fullness intact.",
+        "Read psychologically, it is a direct answer to the feeling of lack that drives so much of human behaviour."],
+  how:"The verse breaks ordinary arithmetic on purpose. With finite things, taking a part away leaves less. The claim is that reality is not finite in that way: the world is not a piece cut out of Brahman, but Brahman appearing as the world. Nothing is removed because nothing is separated. Compare Isha 1: if everything already belongs to the whole, there is nothing to gain by grasping.",
+  verses:["isha-shanti","isha-1","chandogya-7-23-1"],
+  gita:"Gita 15.7: a portion of me becomes the eternal soul in the world of the living."},
+ {id:"neti-neti",name:"Neti Neti: Not This, Not This",sa:"नेति नेति",
+  short:"Brahman is pointed to by negating every description.",
+  body:["In the Brihadaranyaka (2.3.6, and repeatedly in chapters 3 and 4), Yajnavalkya teaches that the Self can only be indicated as \"not this, not this\". Every concept, form and quality we try to attach to it is denied.",
+        "The Mandukya's description of Turiya uses the same method on a smaller scale."],
+  how:"Negation is used because anything you can describe is an object of knowledge, and the Self is the knower. Yajnavalkya puts it directly (Brihadaranyaka 2.4.14): \"By what would one know the knower?\" Each negation removes something you might mistake for the Self, until only the one doing the negating is left. The negations clear things away; they are not a theory that nothing exists.",
+  verses:["brihad-2-3-6","brihad-2-4-14","kena-2-3","mandukya-7"],
+  gita:"Gita 2.25: the Self is said to be unmanifest, unthinkable, unchanging."},
+ {id:"koshas",name:"The Five Sheaths (Pancha Kosha)",sa:"पञ्च कोश",
+  short:"Layers of identity, peeled back from the body to bliss, pointing beyond all five.",
+  body:["The Taittiriya (2.1 to 2.5) describes the person as five nested layers: the food sheath (the physical body), the vital sheath (breath and life-force), the mental sheath (thoughts and emotions), the intellectual sheath (discernment, the sense of \"I know\"), and the bliss sheath (the deep contentment felt in deep sleep).",
+        "Each layer is subtler than the one before and is said to be \"filled\" by the next. In Bhrigu's story (Taittiriya 3), the student discovers these one at a time, each time being sent back to inquire further."],
+  how:"Advaita uses the sheaths as a ladder for discrimination. You identify with the body, then notice that breath animates it, then that mind directs breath, and so on. At each step the outer layer is recognized as an instrument rather than the Self. Shankara argues that even the bliss sheath is still a sheath, because it comes and goes. The text itself says of the bliss sheath that \"Brahman is the tail, the foundation\", meaning the Self is what supports all five, not the fifth layer.",
+  interactive:"koshas",
+  verses:["taittiriya-2-1","taittiriya-3-1","taittiriya-3-6"],
+  gita:"Gita 3.42 offers a parallel ladder: senses, mind, intellect, and beyond the intellect, the Self."},
+ {id:"two-birds",name:"Two Birds on One Tree",sa:"द्वा सुपर्णा",
+  short:"One bird tastes the fruit and suffers; the other simply watches.",
+  body:["The image is older than the Upanishads: it first appears in the Rig Veda (1.164.20). The Mundaka (3.1.1 to 3.1.2) and Shvetashvatara (4.6 to 4.7) take it up as a picture of the human situation.",
+        "The tree is the body. One bird eats its fruits, sweet and bitter, which are the pleasures and pains that come from action. The other bird eats nothing and only watches. The eating bird, sunk in the tree, grieves at its own helplessness, until it turns and sees the other bird and its greatness, and its grief falls away."],
+  how:"The image separates two roles that are usually fused: the one who experiences and the one who is aware of experiencing. Suffering comes from being wholly identified with the first. Recognizing the second, the witness, does not stop the fruit from being sweet or bitter, but it ends the bewilderment. The three schools of Vedanta divide sharply here: Advaita says the two birds are finally one Self, while the other schools say they are two forever. That makes this verse a good place to see what is at stake between them.",
+  verses:["mundaka-3-1-1","mundaka-3-1-2","shvet-6-11"],
+  gita:"Gita 13.22: the supreme Person in this body is called the witness, the one who permits, the sustainer and the experiencer."},
+ {id:"maya",name:"Maya",sa:"माया",
+  short:"The power by which the one reality appears as the many.",
+  body:["The word maya is rare in the oldest Upanishads. The Shvetashvatara (4.10) gives the key statement: know nature to be maya, and the great Lord the wielder of maya. The Chandogya's clay and pots (6.1.4) supplies the logic that later Advaita uses to explain it.",
+        "Maya is often translated \"illusion\", but Advaita is careful here. The world is not nothing: it is experienced, and it works. It is also not ultimately real, because it does not exist in its own right, apart from Brahman. Advaita calls this status \"indescribable\" (anirvachaniya): neither real nor unreal."],
+  how:"The standard example is a rope seen in dim light as a snake. The snake is not nothing, since it causes real fear. But it is not real either, because it disappears when the rope is seen clearly, and nothing that was really there has been destroyed. Advaita's test of reality is exactly this: what is cancelled by better knowledge was not fully real. The world, it argues, is cancelled in this way by knowledge of Brahman, while Brahman, the rope, is never cancelled. The other schools reject the comparison: for them the world is a real creation of the Lord, and \"maya\" names his wonderful power, not an appearance.",
+  verses:["shvet-4-10","chandogya-6-1-4"],
+  gita:"Gita 7.14: this divine maya of mine, made of the three qualities, is hard to cross; those who take refuge in me cross over it."}
+];
+
+const SCIENCE = [
+ {id:"sleep",title:"The Mandukya's states and modern sleep science",tag:"g",
+  up:"The Mandukya analyses consciousness through waking, dreaming and dreamless sleep, and claims an awareness persists even in deep sleep.",
+  sci:"Sleep science distinguishes wakefulness, REM sleep (where most vivid dreaming happens) and non-REM sleep. Dreams also occur in non-REM stages, so the boundaries are less tidy than the three-part scheme. Researchers in philosophy and neuroscience, such as Jennifer Windt and Evan Thompson (Waking, Dreaming, Being, 2015), now actively study whether some \"minimal\" awareness is present in dreamless sleep, and how lucid dreaming and meditation change sleep experience.",
+  verdict:"A real research conversation. The Mandukya's question of what, if anything, is aware in dreamless sleep is now an open scientific question. The data do not confirm Turiya, but they take the question seriously.",
+  link:"turiya"},
+ {id:"hard",title:"The \"hard problem\" of consciousness",tag:"g",
+  up:"Consciousness is fundamental: it is the ground of reality, not something produced by matter.",
+  sci:"In 1995 David Chalmers named the \"hard problem\": even a complete account of brain function does not explain why there is something it feels like to be you. Some philosophers now defend views where consciousness is basic, either as a property of all matter (panpsychism, e.g. Philip Goff) or as the ground of reality (analytic idealism, e.g. Bernardo Kastrup).",
+  verdict:"This is a dialogue in philosophy of mind more than in experimental science. Upanishadic thought is a recognized position in that debate. Most neuroscientists still assume consciousness arises from the brain, and no experiment has settled the question.",
+  link:"atman-brahman"},
+ {id:"selfmodel",title:"The constructed ego: self-model theories",tag:"g",
+  up:"The ego, the \"I\" that owns experiences, is not the true Self. It is a superimposition (adhyasa) on pure awareness.",
+  sci:"Thomas Metzinger (Being No One, 2003) argues the sense of self is a model the brain builds. Anil Seth (Being You, 2021) describes the self as a set of predictions the brain makes about the body. Both agree that the everyday ego is constructed.",
+  verdict:"Strong agreement and a clear disagreement. Both sides say the ego is constructed. But these theories say there is nothing behind the model, while Advaita says the model appears to an awareness that is not itself constructed. Showing this fork is more instructive than claiming the two agree.",
+  link:"ego"},
+ {id:"veiled",title:"Veiled reality: a physicist's realism and Advaita",tag:"g",
+  up:"Advaita sees reality in levels. The absolute (paramarthika) is Brahman alone. The empirical or transactional level (vyavaharika) is the everyday world, real for practical purposes but cancelled by knowledge of Brahman. The Mundaka (1.1.4) separates lower knowledge of the world from higher knowledge of the imperishable, and the Upanishads describe Brahman mainly by negation: \"not this, not this.\"",
+  sci:"The French physicist and philosopher of science Bernard d'Espagnat (On Physics and Philosophy, 2006) argues that quantum physics describes only \"empirical reality\": the world as it shows up in our measurements and concepts, not reality as it is in itself. His evidence is entanglement (\"nonseparability\"): experiments testing Bell's theorem, notably Alain Aspect's in the early 1980s, show that particles which have interacted cannot be given separate properties of their own before they are measured. So the world of separate objects we observe cannot be the final truth. He concludes that there is a mind-independent reality that is not made of parts and cannot be put into concepts. He calls it \"veiled\": not completely unknowable, as Kant held, but glimpsed only indirectly, mainly when it makes a theory fail. He adds a \"co-emergence\" model, in which individual consciousness and the empirical world arise together from this deeper reality, neither one producing the other. In a 2011 article, the scholar of religion Jonathan Duquette compares this view with Advaita.",
+  agree:["Reality has two levels: an empirical one (vyavaharika) and a deeper one (paramarthika).","Ordinary, empirical knowledge (apara vidya, including science) reaches only the empirical level.","Beyond it lies something that cannot be put into concepts: d'Espagnat's \"reality-in-itself\", Advaita's Brahman.","Negation is the most fitting way to speak of it: \"not made of parts\", \"not conceptualizable\", or neti neti."],
+  differ:["Consciousness. For d'Espagnat it is the individual observer's consciousness, which emerges from the deeper reality. For Advaita, pure consciousness is that deeper reality, and the witness in each person is not different from Brahman.","Structure. D'Espagnat thinks the laws of physics are distorted reflections of real structures in the veiled reality. Brahman, being non-dual, is neither structured nor structureless; Duquette thinks the philosopher Hervé Zwirn's idea of a radically indescribable \"something\" comes closer to it.","Whether the veil lifts. For d'Espagnat, reality stays like the horizon, always approached and never reached. Advaita says Brahman can be fully known, though not through science or any lower knowledge, but directly, as one's own Self, through discipline, reflection and meditation.","The everyday world. Advaita's account of perception treats objects as existing independently of the perceiver; d'Espagnat sees empirical reality as partly built up through observation."],
+  verdict:"Genuine dialogue, and a model of how to have it. Duquette deliberately sets aside the popular \"parallels\" of Capra's The Tao of Physics and claims that consciousness collapses the wavefunction, and he engages a philosopher of physics instead. What he finds shared is the shape of knowledge (a deeper reality, beyond concepts, approached by negation), not any claim that physics proves Brahman. The differences are just as instructive. He also notes that other philosophers of physics, such as Michel Bitbol, reject d'Espagnat's realism, and that Schrödinger, though personally devoted to Advaita, held that physics has nothing to do with mysticism.",
+  source:{text:"Jonathan Duquette, \"Quantum Physics and Vedanta: A Perspective from Bernard d'Espagnat's Scientific Realism,\" Zygon: Journal of Religion and Science 46, no. 3 (September 2011): 620–638.",url:"https://www.zygonjournal.org/article/id/13894/"},
+  link:"neti-neti"},
+ {id:"dmn",title:"Meditation and the brain's \"default mode network\"",tag:"m",
+  up:"Through meditation and inquiry, the mind's constant self-referential chatter can quiet down, revealing a calmer awareness.",
+  sci:"The default mode network is a set of brain regions active during mind-wandering and thinking about oneself. Studies (for example Brewer and colleagues, 2011) found experienced meditators showed reduced activity in parts of this network during meditation.",
+  verdict:"Suggestive but easy to overstate. The findings vary between studies and techniques, and reduced activity in a brain network is not evidence of Turiya or Brahman. It does show that self-referential thinking is measurable and trainable, which fits the Upanishadic idea that the ego-sense can be quieted.",
+  link:"turiya"},
+ {id:"dual",title:"The chariot and dual-process psychology",tag:"m",
+  up:"Senses (horses) pull toward their objects; the intellect (driver) must guide them through the mind (reins).",
+  sci:"Psychologists describe fast, automatic processing alongside slow, deliberate reasoning (Daniel Kahneman's System 1 and System 2). Jonathan Haidt uses a strikingly similar image: a rider on an elephant. Neuroscience links impulse control to prefrontal regions.",
+  verdict:"A good metaphor that has held up for 2,500 years, but a metaphor. Modern research suggests the \"driver\" is weaker and the \"horses\" smarter than the image implies; much good behaviour comes from training habits rather than constant control. The Katha agrees on training: a skilled driver is made, not born.",
+  link:"chariot"},
+ {id:"infinity",title:"Purnam and the mathematics of infinity",tag:"m",
+  up:"Take the full from the full, and the full remains.",
+  sci:"In set theory (Georg Cantor, 19th century), removing an infinite subset from an infinite set can leave a set just as large: remove all even numbers from the integers and infinitely many odd numbers remain. Hilbert's \"Grand Hotel\" illustrates the same idea.",
+  verdict:"An illuminating comparison, not a match. Cantor's infinities are about sizes of sets; \"infinity minus infinity\" is actually undefined in general. The verse is about the relation between reality and appearance, not about quantity. The mathematics shows only that \"subtracting leaves less\" is not a law of logic.",
+  link:"purnam"},
+ {id:"prana",title:"Prana and the science of breathing",tag:"m",
+  up:"Prana, the life-breath, is the chief power in the body, and the senses and mind depend on it (Prashna 2). Controlling the breath steadies the mind (Maitri 6.18).",
+  sci:"Breathing is the one automatic body function we can also control at will. Slow, steady breathing shifts the nervous system toward its calming (parasympathetic) branch, which shows up as measurable changes in heart-rate variability. Studies of slow-paced breathing report reduced anxiety, though many trials are small.",
+  verdict:"Partly supported, partly metaphor. The practical claim, that steadying the breath steadies the mind, has real evidence behind it. But prana in the Upanishads is a cosmic life-force, not oxygen or air, and physiology says nothing about that larger claim.",
+  link:"koshas"},
+ {id:"quantum",title:"\"Quantum physics proves consciousness creates reality\"",tag:"x",
+  up:"Popular writing often claims the Upanishads anticipated quantum mechanics, because the \"observer\" affects what is observed.",
+  sci:"In quantum mechanics, \"observation\" or \"measurement\" means any physical interaction that records information, such as a particle hitting a detector. It does not require a human mind. The view that consciousness causes collapse (associated with von Neumann and Wigner) is a minority interpretation that few physicists hold today.",
+  verdict:"Doesn't hold up as a claim of proof. It is true and interesting that Erwin Schrödinger was personally drawn to Vedanta and wrote about it (in What Is Life? and My View of the World). That is a biographical fact about one physicist, not evidence from physics. For a careful version of this conversation, see \"Veiled reality\" above.",
+  link:"atman-brahman"},
+ {id:"nasa",title:"\"NASA recorded the sun chanting Om\"",tag:"x",
+  up:"A widely shared claim that the sun's sound, recorded by NASA, is Om.",
+  sci:"Sound cannot travel through the vacuum of space. NASA and solar researchers have produced sonifications, which convert vibration data from the sun's surface into audible sound by speeding it up enormously. These sound like a low hum, and some videos were edited with Om added.",
+  verdict:"False. The Mandukya's teaching about Om does not depend on it being a physical sound in space. It treats Om as a map of experience, which is a more interesting claim than any viral video.",
+  link:"om"}
+];
+
+const GLOSSARY = [
+ ["Advaita","अद्वैत","\"Not two.\" The school of Vedanta, systematized by Gaudapada and Shankara, holding that Atman and Brahman are identical and that the appearance of many separate things is not ultimately real."],
+ ["Atman","आत्मन्","The Self: the innermost awareness in every being, distinct from body and mind."],
+ ["Brahman","ब्रह्मन्","The absolute reality: the ground from which the universe arises, in which it exists, and into which it dissolves."],
+ ["Avidya","अविद्या","Ignorance: specifically, not knowing one's own nature as the Self, and mistaking body and mind for it."],
+ ["Maya","माया","The power by which the one appears as many. The word appears in the Shvetashvatara (4.10); Advaita later develops it into a full doctrine."],
+ ["Adhyasa","अध्यास","Superimposition: mistaking one thing for another, as a rope in dim light is mistaken for a snake. Shankara opens his Brahma Sutra commentary with it."],
+ ["Upadhi","उपाधि","A limiting adjunct: something that makes the one Self appear limited, as a clay pot seems to enclose a separate space."],
+ ["Sakshi","साक्षी","The witness: awareness that observes all states and contents of mind without being changed by them."],
+ ["Turiya","तुरीय","\"The fourth\": the awareness underlying waking, dreaming and deep sleep (Mandukya 7)."],
+ ["Jiva","जीव","The individual living being; the Self as it appears identified with a particular body and mind."],
+ ["Ishvara","ईश्वर","The Lord: Brahman considered as creator and governor of the world."],
+ ["Mahavakya","महावाक्य","\"Great saying\": the four statements, one from each Veda, that declare the identity of Self and Brahman."],
+ ["Shruti","श्रुति","\"What is heard\": revealed scripture, the Vedas including the Upanishads."],
+ ["Prasthana Trayi","प्रस्थानत्रयी","The three foundational texts of Vedanta: the Upanishads, the Bhagavad Gita and the Brahma Sutra."],
+ ["Moksha","मोक्ष","Liberation: freedom from the cycle of birth and death, which in Advaita is the recognition of what one already is."],
+ ["Ahamkara","अहङ्कार","The ego, literally \"the I-maker\": the sense \"I am this body and mind, and this is mine\". A later term for what the Upanishads describe through stories such as Indra and Virochana."],
+ ["Prana","प्राण","The life-breath or vital force: the power that animates the body and its faculties (Prashna, chapter 2)."],
+ ["Para and apara vidya","परा · अपरा विद्या","Higher and lower knowledge (Mundaka 1.1.4): knowing the imperishable directly, as opposed to all learning, including the Vedas."],
+ ["Bhuma","भूमा","The infinite, the unlimited: \"only the infinite is happiness\" (Chandogya 7.23)."],
+ ["Nirguna and saguna","निर्गुण · सगुण","Brahman without qualities and Brahman with qualities. Advaita treats nirguna Brahman as ultimate; the other schools read nirguna as \"free of defects\" or \"beyond nature's qualities\"."],
+ ["Bhakti","भक्ति","Devotion. First used in the principal Upanishads in the Shvetashvatara (6.23)."],
+ ["Tapas","तपस्","Literally heat: austerity, disciplined effort, and in the Taittiriya, sustained inquiry."],
+ ["Shravana, manana, nididhyasana","श्रवण · मनन · निदिध्यासन","Hearing, reflection and contemplation: the three-step method of Advaita study, from Brihadaranyaka 2.4.5."],
+ ["Shanti mantra","शान्ति मन्त्र","Peace invocation: a verse recited at the start and end of studying an Upanishad. Each Veda has its own."]
+];
+
+
+const SOURCES = [
+ {group:"Primary texts",intro:"The Sanskrit texts the app quotes and summarises. Verse numbers follow the most common editions; numbering varies slightly between editions, especially for the Kena, Prashna and Maitri.",
+  items:[
+   ["The twelve principal Upanishads: Isha, Kena, Katha, Prashna, Mundaka, Mandukya, Taittiriya, Aitareya, Chandogya, Brihadaranyaka, Shvetashvatara and Maitri.","Every library page, verse and story."],
+   ["Bhagavad Gita.","The Gita links on verses and concept pages."],
+   ["Rig Veda 1.164.20.","The earliest form of the two-birds verse."],
+   ["Muktika Upanishad, chapter 1.","Its list of 108 Upanishads assigned to the four Vedas, including its placement of the Maitri with the Sama Veda, and its claim that the Mandukya alone suffices for liberation."],
+   ["Brahma Sutra (Badarayana), 1.1.2.","Its definition of Brahman, which builds on Taittiriya 3.1."],
+   ["Yoga Sutra of Patanjali, 2.29.","The eight limbs, compared with the Maitri's six-limbed yoga."]]},
+ {group:"Classical commentaries",intro:"The three-school readings are short summaries of each tradition's well-known positions, written for this app. They are not quotations from the commentaries.",
+  items:[
+   ["Gaudapada, Mandukya Karika.","The foundational Advaita text on the Mandukya and Turiya."],
+   ["Shankara, commentaries (bhashyas) on the ten principal Upanishads, the Bhagavad Gita, the Brahma Sutra and the Mandukya Karika.","The Advaita readings throughout, including the explanation of \"truth, knowledge, infinite\" (Taittiriya 2.1), the method of reading \"tat tvam asi\", and the argument that the bliss sheath is still a sheath."],
+   ["Ramanuja, Sri Bhashya (on the Brahma Sutra) and Vedartha Sangraha.","The Vishishtadvaita readings, including co-reference (samanadhikaranya) in \"tat tvam asi\" and the world as the body of Brahman."],
+   ["Madhva (Madhvacharya), commentaries on the Upanishads and the Brahma Sutra, and the later Dvaita tradition.","The Dvaita readings, including the \"atat tvam asi\" reading of Chandogya 6.8.7 and the four forms of Vishnu in the Mandukya."]]},
+ {group:"English translations for further reading",intro:"All English renderings in the app are original, written to stay close to the Sanskrit. These public-domain translations are recommended for anyone who wants complete texts.",
+  items:[
+   ["Hume, Robert Ernest. The Thirteen Principal Upanishads. Oxford: Oxford University Press, 1921.",""],
+   ["Müller, F. Max, trans. The Upanishads, Parts I and II. Sacred Books of the East, vols. 1 and 15. Oxford: Clarendon Press, 1879 and 1884.",""]]},
+ {group:"Science and philosophy",intro:"The works behind the Science Bridge.",
+  items:[
+   ["Duquette, Jonathan. \"Quantum Physics and Vedanta: A Perspective from Bernard d'Espagnat's Scientific Realism.\" Zygon: Journal of Religion and Science 46, no. 3 (2011): 620–638. doi:10.1111/j.1467-9744.2011.01202.x","Veiled reality.","https://www.zygonjournal.org/article/id/13894/"],
+   ["d'Espagnat, Bernard. On Physics and Philosophy. Princeton: Princeton University Press, 2006.","Veiled reality (as presented by Duquette)."],
+   ["Bitbol, Michel. L'aveuglante proximité du réel. Paris: Flammarion, 1998. Zwirn, Hervé. Les limites de la connaissance. Paris: Odile Jacob, 2000.","Critics of d'Espagnat's realism, as cited by Duquette."],
+   ["Bell, John S. \"On the Einstein Podolsky Rosen Paradox.\" Physics 1, no. 3 (1964): 195–200.","Veiled reality: Bell's theorem."],
+   ["Aspect, Alain, Jean Dalibard and Gérard Roger. \"Experimental Test of Bell's Inequalities Using Time-Varying Analyzers.\" Physical Review Letters 49 (1982): 1804–1807.","Veiled reality: the experimental test of entanglement."],
+   ["Chalmers, David J. \"Facing Up to the Problem of Consciousness.\" Journal of Consciousness Studies 2, no. 3 (1995): 200–219.","The hard problem of consciousness."],
+   ["Goff, Philip. Galileo's Error: Foundations for a New Science of Consciousness. New York: Pantheon, 2019.","The hard problem: panpsychism."],
+   ["Kastrup, Bernardo. The Idea of the World. Winchester: iff Books, 2019.","The hard problem: analytic idealism."],
+   ["Thompson, Evan. Waking, Dreaming, Being: Self and Consciousness in Neuroscience, Meditation, and Philosophy. New York: Columbia University Press, 2015.","The Mandukya's states and sleep science."],
+   ["Windt, Jennifer M. Dreaming: A Conceptual Framework for Philosophy of Mind and Empirical Research. Cambridge, MA: MIT Press, 2015.","The Mandukya's states and sleep science."],
+   ["Metzinger, Thomas. Being No One: The Self-Model Theory of Subjectivity. Cambridge, MA: MIT Press, 2003.","The constructed ego."],
+   ["Seth, Anil. Being You: A New Science of Consciousness. London: Faber & Faber, 2021.","The constructed ego."],
+   ["Brewer, Judson A., et al. \"Meditation Experience Is Associated with Differences in Default Mode Network Activity and Connectivity.\" Proceedings of the National Academy of Sciences 108, no. 50 (2011): 20254–20259.","Meditation and the default mode network."],
+   ["Zaccaro, Andrea, et al. \"How Breath-Control Can Change Your Life: A Systematic Review on Psycho-Physiological Correlates of Slow Breathing.\" Frontiers in Human Neuroscience 12 (2018): 353.","Prana and the science of breathing."],
+   ["Kahneman, Daniel. Thinking, Fast and Slow. New York: Farrar, Straus and Giroux, 2011.","The chariot and dual-process psychology."],
+   ["Haidt, Jonathan. The Happiness Hypothesis. New York: Basic Books, 2006.","The chariot: the rider and the elephant."],
+   ["Cantor, Georg. Contributions to the Founding of the Theory of Transfinite Numbers (1895–1897; English translation 1915). Hilbert's \"Grand Hotel\" paradox, from David Hilbert's 1924 lectures, popularised by George Gamow in One Two Three... Infinity (1947).","Purnam and the mathematics of infinity."],
+   ["von Neumann, John. Mathematical Foundations of Quantum Mechanics (1932). Princeton: Princeton University Press, 1955. Wigner, Eugene P. \"Remarks on the Mind-Body Question\" (1961), in Symmetries and Reflections. Bloomington: Indiana University Press, 1967.","The quantum myth-check: the consciousness-causes-collapse interpretation."],
+   ["Schrödinger, Erwin. What Is Life? Cambridge: Cambridge University Press, 1944; and My View of the World. Cambridge: Cambridge University Press, 1964.","The quantum myth-check: Schrödinger's personal interest in Vedanta."],
+   ["Capra, Fritjof. The Tao of Physics. Berkeley: Shambhala, 1975.","Veiled reality: the popular \"parallels\" Duquette sets aside."],
+   ["Solar sonification projects (for example from NASA and the Stanford Solar Center), which convert measurements of the sun's surface vibrations into audible sound.","The \"NASA recorded Om\" myth-check. No single source is cited; the point is general."]]},
+ {group:"Literature and quotations",intro:"",
+  items:[
+   ["Vivekananda, Swami. The Complete Works of Swami Vivekananda.","His use of \"Arise! Awake!\" (Katha 1.3.14)."],
+   ["Maugham, W. Somerset. The Razor's Edge. 1944.","Its title, taken from Katha 1.3.14."],
+   ["Eliot, T. S. The Waste Land. 1922.","Its closing use of \"Da\" from Brihadaranyaka 5.2.3."],
+   ["Gandhi, M. K., on the first verse of the Isha Upanishad.","Presented in the app as \"often quoted\", because the remark is widely attributed and its exact original wording varies."]]}
+];
+
+const PATHS = [
+ {name:"Beginner path",steps:[["Isha","Short, complete, and sets the frame: see the whole, let go of grasping.","up:isha"],["Katha","The story of Nachiketa: the most readable entry into the teaching on death and the Self.","up:katha"],["Mandukya","Twelve verses that analyse all of experience; pairs with the science bridge.","up:mandukya"],["The four great sayings","How the whole tradition compresses into four sentences.","mv"]]},
+ {name:"The Advaita thread",steps:[["Atman and Brahman","The central claim.","c:atman-brahman"],["Neti neti","The method of negation.","c:neti-neti"],["The four states and Turiya","The method of analysing experience.","c:turiya"],["The ego","What the Self is not: the small \"I\" and how it is seen through.","c:ego"],["Tat tvam asi under three readings","How Advaita argues for strict identity, and how other schools answer.","mv"]]},
+ {name:"The great dialogues",steps:[["Chandogya 6","Uddalaka teaches Shvetaketu with clay, salt and a seed.","up:chandogya"],["Taittiriya 3","Bhrigu works his way to bliss, layer by layer.","up:taittiriya"],["Brihadaranyaka","Yajnavalkya with Gargi, Maitreyi and King Janaka.","up:brihadaranyaka"],["Two birds on one tree","Where the three schools of Vedanta part ways.","c:two-birds"]]},
+ {name:"Science and the Upanishads",steps:[["Sleep science","Strongest current dialogue.","sci"],["The hard problem","Where philosophy of mind meets the Upanishads.","sci"],["Self-model theories","Agreement and the exact point of disagreement.","sci"],["Veiled reality","A physicist's realism set beside Advaita, point by point.","sci"],["Myth-checks","What not to claim.","sci"]]}
+];
+
+/* ===================== HELPERS ===================== */
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+const upById = id => UPANISHADS.find(u=>u.id===id);
+const conById = id => CONCEPTS.find(c=>c.id===id);
+const TAGNAME = {g:"Genuine dialogue",m:"Suggestive metaphor",x:"Myth-check"};
+const SCHOOL = {advaita:"Advaita (Shankara)",vishishta:"Vishishtadvaita (Ramanuja)",dvaita:"Dvaita (Madhva)"};
+
+function verseHTML(id){
+  const v = VERSES[id]; if(!v) return "";
+  let h = `<div class="verse" id="v-${id}">
+    <div class="ref">${esc(v.ref)}</div>
+    <div class="sa">${v.sa}</div>
+    <div class="tr">${esc(v.tr)}</div>
+    <div class="en">${esc(v.en)}</div>`;
+  if(v.note) h += `<div class="note">${esc(v.note)}</div>`;
+  if(v.readings){
+    h += `<div class="toggle" data-v="${id}">`+Object.keys(SCHOOL).map((k,i)=>`<button data-k="${k}" class="${i===0?'on':''}">${SCHOOL[k]}</button>`).join("")+`</div>
+          <div class="reading" id="r-${id}">${esc(v.readings.advaita)}</div>`;
+  }
+  if(v.gita) h += `<div class="crosslink"><b>Gita link:</b> ${esc(v.gita)}</div>`;
+  if(v.concepts && v.concepts.length) h += `<div style="margin-top:10px">`+v.concepts.map(c=>`<a class="pill" href="#c/${c}">${esc(conById(c).name)}</a>`).join("")+`</div>`;
+  return h+`</div>`;
+}
+function wireToggles(){
+  document.querySelectorAll(".toggle").forEach(t=>{
+    t.querySelectorAll("button").forEach(b=>b.onclick=()=>{
+      t.querySelectorAll("button").forEach(x=>x.classList.remove("on")); b.classList.add("on");
+      document.getElementById("r-"+t.dataset.v).textContent = (t.dataset.v==="tta"?TTA_READINGS:VERSES[t.dataset.v].readings)[b.dataset.k];
+    });
+  });
+}
+
+/* ===================== NAV ===================== */
+const NAV = [
+ ["home","Home"],["grp","Study"],["library","The 12 Upanishads"],["mv","The Great Sayings"],["concepts","Concepts"],
+ ["grp","Connect"],["sci","Science Bridge"],["ask","Ask the Upanishads"],["grp","Reference"],["glossary","Glossary"],["sources","Sources"],["about","About this app"]
+];
+function renderNav(active){
+  $("#nav").innerHTML = NAV.map(([k,l])=> k==="grp" ? `<div class="grp">${l}</div>` :
+    `<a href="#${k}" class="${active===k?'active':''}">${l}</a>`).join("");
+}
+
+/* ===================== VIEWS ===================== */
+function vHome(){
+  return `<h2>Understanding the Upanishads</h2>
+  <p class="lede">The Upanishads are the philosophical heart of the Vedas: teachings, often in the form of dialogues, about the Self, reality, and what survives death. This app walks through the core texts, explains how Advaita Vedanta reads them, and tests where they meet modern science.</p>
+  <div class="grid">
+    <div class="card click" onclick="location.hash='library'"><h3>The ${UPANISHADS.length} Upanishads</h3>Each text's setting, story, peace invocation, key teachings and verses: ${Object.keys(VERSES).length} verses in all.</div>
+    <div class="card click" onclick="location.hash='mv'"><h3>The Great Sayings</h3>Four sentences, one from each Veda, that carry the whole tradition, and three ways of reading them.</div>
+    <div class="card click" onclick="location.hash='concepts'"><h3>Concepts</h3>${CONCEPTS.length} core ideas, from Atman and Brahman to the ego and maya, each with the reasoning behind it, its source verses and its echo in the Gita.</div>
+    <div class="card click" onclick="location.hash='sci'"><h3>Science Bridge</h3>${SCIENCE.length} comparisons: where the Upanishads and science genuinely converge, where it is only a metaphor, and which popular claims don't hold up.</div>
+    <div class="card click" onclick="location.hash='ask'"><h3>Ask the Upanishads</h3>Type a question or a feeling, such as fear of death, grief or pride, and find the verses that speak to it.</div>
+    <div class="card click" onclick="location.hash='sources'"><h3>Reference</h3>A glossary of Sanskrit terms, the full list of sources, and a note from the author.</div>
+  </div>
+  <h3>Learning paths</h3>
+  <div class="grid">${PATHS.map(p=>`<div class="card path"><b>${p.name}</b><ol>${p.steps.map(s=>`<li><a href="#${s[2].replace(':','/')}">${esc(s[0])}</a><br><span style="color:var(--muted);font-size:14px">${esc(s[1])}</span></li>`).join("")}</ol></div>`).join("")}</div>
+  <h3>Verse for reflection</h3>${verseHTML(dailyVerse())}`;
+}
+function dailyVerse(){
+  const ids = Object.keys(VERSES).filter(k=>!k.endsWith("shanti"));
+  const d = new Date(); const n = d.getFullYear()*372 + d.getMonth()*31 + d.getDate();
+  return ids[n % ids.length];
+}
+function vLibrary(){
+  return `<h2>The 12 Upanishads</h2>
+  <p class="lede">These are the ten principal Upanishads that Shankara commented on, plus the Shvetashvatara and the Maitri. They are listed here in the traditional order.</p>
+  <div class="grid">${UPANISHADS.map(u=>`<div class="card ${u.built?'click':''}" ${u.built?`onclick="location.hash='up/${u.id}'"`:''}>
+    <h3>${u.name}</h3>
+    <span class="pill saf">${u.veda}</span><span class="pill">${u.size}</span>${u.built?'':'<span class="pill soon">Coming next</span>'}
+    <p style="margin:8px 0 0">${esc(u.oneLine)}</p></div>`).join("")}</div>`;
+}
+function vUp(id){
+  const u = upById(id); if(!u||!u.built) return vLibrary();
+  return `<span class="back" onclick="location.hash='library'">← All Upanishads</span>
+  <h2>${u.name} Upanishad</h2>
+  <div><span class="pill saf">${u.veda}</span><span class="pill">${u.size}</span></div>
+  <p class="lede" style="margin-top:10px">${esc(u.oneLine)}</p>
+  <h4>Setting</h4><p>${esc(u.setting)}</p>
+  <h4>The story</h4><div class="story">${esc(u.story)}</div>
+  ${u.shanti?`<h4>Peace invocation</h4>${verseHTML(u.shanti)}`:""}
+  <h4>Key teachings</h4><ol>${u.teaching.map(t=>`<li>${esc(t)}</li>`).join("")}</ol>
+  <h4>Key verses</h4>${u.verses.map(verseHTML).join("")}
+  <h4>Related concepts</h4>${u.concepts.map(c=>`<a class="pill" href="#c/${c}">${esc(conById(c).name)}</a>`).join("")}`;
+}
+function vMV(){
+  return `<h2>The Four Great Sayings (Mahavakyas)</h2>
+  <p class="lede">Later tradition picked one sentence from each of the four Vedas to sum up the teaching of the Upanishads. Each one states the identity of the Self and Brahman from a different angle.</p>
+  <table class="mv"><tr><th>Saying</th><th>Meaning</th><th>Source</th><th>Its role</th></tr>
+  ${MAHAVAKYAS.map(m=>`<tr><td><div class="deva">${m.sa}</div><i>${m.tr}</i></td><td><b>${m.en}</b><br><span style="font-size:14px;color:var(--muted)">${esc(m.why)}</span></td><td>${m.src}<br><span class="pill saf">${m.veda}</span></td><td>${m.role}</td></tr>`).join("")}
+  </table>
+  <h3>Why four, and why these four?</h3>
+  <p>Taken together they follow how understanding grows. A definition tells you what Brahman is (consciousness). An instruction tells you that you are it. Contemplation turns this over as an immediate fact ("this Self"). Realization is the student finally saying it in the first person ("I am Brahman").</p>
+  <h3>One sentence, three readings: <i>tat tvam asi</i></h3>
+  <p>The same three words are read in very different ways by the three main schools of Vedanta. Comparing the readings shows what is distinctive about Advaita, and what it has to argue for.</p>
+  ${verseHTML("chandogya-6-8-7")}`;
+}
+function vConcepts(){
+  return `<h2>Concepts</h2><p class="lede">${CONCEPTS.length} ideas that run through the Upanishads. Each page explains the idea, shows the reasoning behind it, and links to the verses it comes from.</p>
+  <div class="grid">${CONCEPTS.map(c=>`<div class="card click" onclick="location.hash='c/${c.id}'"><div class="deva" style="color:var(--saffron)">${c.sa}</div><h3 style="margin:4px 0 6px">${c.name}</h3>${esc(c.short)}</div>`).join("")}</div>`;
+}
+function vConcept(id){
+  const c = conById(id); if(!c) return vConcepts();
+  const sci = SCIENCE.filter(s=>s.link===id);
+  return `<span class="back" onclick="location.hash='concepts'">← All concepts</span>
+  <div class="deva" style="color:var(--saffron);font-size:26px">${c.sa}</div>
+  <h2>${c.name}</h2><p class="lede">${esc(c.short)}</p>
+  ${c.body.map(p=>`<p>${esc(p)}</p>`).join("")}
+  ${c.interactive?interactiveHTML(c.interactive):""}
+  <h4>How the reasoning works</h4><p>${esc(c.how)}</p>
+  ${c.gita?`<div class="crosslink"><b>Gita link:</b> ${esc(c.gita)}</div>`:""}
+  ${c.verses.length?`<h4>Source verses</h4>${c.verses.map(verseHTML).join("")}`:""}
+  ${sci.length?`<h4>Science bridge</h4>${sci.map(sciHTML).join("")}`:""}`;
+}
+
+/* ---------- interactive pieces ---------- */
+const STATES = [
+ {k:"a",big:"अ",nm:"Waking",sk:"Vaishvanara",sm:"sound A",txt:"Awareness turned outward. The senses know a shared physical world. In Mandukya 3 the waking self \"enjoys gross objects\" through nineteen channels: the five senses, five organs of action, five vital breaths and four parts of the inner instrument (mind, intellect, ego and memory)."},
+ {k:"u",big:"उ",nm:"Dreaming",sk:"Taijasa",sm:"sound U",txt:"Awareness turned inward. The mind creates a whole world out of its own impressions and experiences it as real while it lasts (Mandukya 4). On waking, that world vanishes completely."},
+ {k:"m",big:"म",nm:"Deep sleep",sk:"Prajna",sm:"sound M",txt:"No objects, no desires, no dreams: \"a mass of knowing\", blissful, the doorway back to waking and dreaming (Mandukya 5). We report it afterwards as \"I slept well and knew nothing\"."},
+ {k:"t",big:"ॐ",nm:"Turiya",sk:"the fourth",sm:"the silence",txt:"Not a fourth state but the awareness present through all three. It is never absent, so it is never noticed as a separate thing. Mandukya 7 describes it only by negation: peaceful, auspicious, non-dual."}
+];
+const CHARIOT = [
+ {k:"rider",nm:"Rider",what:"the Self (Atman)",txt:"The passenger for whom the whole journey exists. It neither drives nor pulls; it is the witness and the reason for the journey."},
+ {k:"chariot",nm:"Chariot",what:"the body",txt:"The vehicle. It carries the rider but goes nowhere on its own."},
+ {k:"driver",nm:"Driver",what:"the intellect (buddhi)",txt:"The decisive faculty. The Katha places responsibility here: an unwise driver with slack reins ends up lost (1.3.5 to 1.3.7)."},
+ {k:"reins",nm:"Reins",what:"the mind (manas)",txt:"The link between decision and the senses. Firm reins transmit the driver's intent; slack reins let the horses decide."},
+ {k:"horses",nm:"Horses",what:"the senses",txt:"Naturally drawn to their roads, the objects of the senses. Not bad, just untrained. Good horses under a skilled driver carry the chariot to its goal (1.3.6)."}
+];
+const KOSHAS = [
+ ["Food sheath","annamaya","The physical body, built from and sustained by food."],
+ ["Vital sheath","pranamaya","Breath and life-force that animate the body."],
+ ["Mental sheath","manomaya","Thoughts, emotions, perceptions: the mind that receives and reacts."],
+ ["Intellectual sheath","vijnanamaya","Discernment and the sense of \"I am the knower, the doer\"."],
+ ["Bliss sheath","anandamaya","The deep contentment glimpsed in deep sleep and joy. Still a sheath, because it comes and goes."]
+];
+function interactiveHTML(kind){
+  if(kind==="states") return `<h4>Explore the four quarters</h4><div class="states">${STATES.map((s,i)=>`<div class="state ${i===0?'on':''}" data-s="${s.k}"><div class="big">${s.big}</div><div class="nm">${s.nm}</div><div class="sm">${s.sk} · ${s.sm}</div></div>`).join("")}</div><div class="statebox" id="statebox">${esc(STATES[0].txt)}</div>`;
+  if(kind==="chariot") return `<h4>Tap each part of the chariot</h4><div class="chariot">${CHARIOT.map((c,i)=>`<div class="part ${i===0?'on':''}" data-c="${c.k}"><b>${c.nm}</b>${c.what}</div>`).join("")}</div><div class="statebox" id="chariotbox">${esc(CHARIOT[0].txt)}</div>`;
+  if(kind==="koshas"){
+    let inner = `<div style="font-size:13px;text-align:center;color:var(--indigo)"><b>Self</b><br>(the support)</div>`;
+    for(let i=KOSHAS.length-1;i>=0;i--){
+      const size = 120 + (KOSHAS.length-1-i)*56;
+      inner = `<div class="kosha" data-k="${i}" style="width:${size}px;height:${size}px">${inner}</div>`;
+    }
+    return `<h4>Tap a layer</h4><div class="koshas">${inner}</div><div class="statebox" id="koshabox">Tap any ring, from the outermost (body) to the innermost (bliss). The Self at the centre is what supports all five.</div>`;
+  }
+  return "";
+}
+function wireInteractive(){
+  document.querySelectorAll(".state").forEach(el=>el.onclick=()=>{
+    document.querySelectorAll(".state").forEach(x=>x.classList.remove("on")); el.classList.add("on");
+    $("#statebox").textContent = STATES.find(s=>s.k===el.dataset.s).txt;});
+  document.querySelectorAll(".part").forEach(el=>el.onclick=()=>{
+    document.querySelectorAll(".part").forEach(x=>x.classList.remove("on")); el.classList.add("on");
+    $("#chariotbox").textContent = CHARIOT.find(c=>c.k===el.dataset.c).txt;});
+  document.querySelectorAll(".kosha").forEach(el=>el.onclick=(e)=>{
+    e.stopPropagation();
+    document.querySelectorAll(".kosha").forEach(x=>x.classList.remove("on")); el.classList.add("on");
+    const k = KOSHAS[+el.dataset.k];
+    $("#koshabox").innerHTML = `<b>${k[0]}</b> <i>(${k[1]} kosha)</i>: ${esc(k[2])}`;});
+}
+
+function sciHTML(s){
+  return `<div class="card" style="margin-bottom:14px">
+    <span class="tag ${s.tag}">${TAGNAME[s.tag]}</span>
+    <h3 style="margin:10px 0 10px">${esc(s.title)}</h3>
+    <div class="cols"><div><h4>The Upanishadic idea</h4>${esc(s.up)}</div><div><h4>What science says</h4>${esc(s.sci)}</div></div>
+    ${s.agree?`<div class="cols" style="margin-top:12px"><div><h4>Where they agree</h4><ul style="margin:0;padding-left:18px">${s.agree.map(a=>`<li>${esc(a)}</li>`).join("")}</ul></div><div><h4>Where they differ</h4><ul style="margin:0;padding-left:18px">${s.differ.map(a=>`<li>${esc(a)}</li>`).join("")}</ul></div></div>`:""}
+    <p style="margin:12px 0 4px"><b>Verdict:</b> ${esc(s.verdict)}</p>
+    ${s.source?`<p style="margin:6px 0;font-size:14px;color:var(--muted)"><b>Source:</b> ${esc(s.source.text)} <a href="${s.source.url}" target="_blank" rel="noopener">Read the article</a></p>`:""}
+    <a class="pill" href="#c/${s.link}">Related: ${esc(conById(s.link).name)}</a></div>`;
+}
+let sciFilter = "all";
+function vSci(){
+  const list = SCIENCE.filter(s=>sciFilter==="all"||s.tag===sciFilter);
+  return `<h2>Science Bridge</h2>
+  <p class="lede">Claims about the Upanishads and science range from serious research to viral myths. Each comparison here is labelled honestly, so the strong ones are not discredited by the weak ones.</p>
+  <div class="grid" style="margin-bottom:14px">
+   <div class="card"><span class="tag g">Genuine dialogue</span><p style="margin:8px 0 0;font-size:15px">Researchers actively discuss this connection, and the comparison holds up under scrutiny.</p></div>
+   <div class="card"><span class="tag m">Suggestive metaphor</span><p style="margin:8px 0 0;font-size:15px">An illuminating comparison that helps understanding, but it is not evidence.</p></div>
+   <div class="card"><span class="tag x">Myth-check</span><p style="margin:8px 0 0;font-size:15px">A popular claim that doesn't hold up, and the reason why.</p></div>
+  </div>
+  <div class="filters">${[["all","All"],["g","Genuine dialogue"],["m","Suggestive metaphor"],["x","Myth-check"]].map(([k,l])=>`<button class="btn ${sciFilter===k?'':'ghost'}" onclick="sciFilter='${k}';render()">${l}</button>`).join("")}</div>
+  ${list.map(sciHTML).join("")}`;
+}
+
+/* ---------- Ask the Upanishads ---------- */
+const ASK_SYNONYMS = {
+ "afraid":"fear","scared":"fear","anxious":"fear","anxiety":"fear","worry":"fear","worried":"fear",
+ "die":"death","dead":"death","dying":"death","mortal":"death","passed away":"grief","lost":"loss",
+ "grieving":"grief","grieve":"grief","miss":"loss","missing":"loss","bereaved":"bereavement","wanting":"wanting","want":"desire","more":"greed",
+ "sad":"sorrow","sadness":"sorrow","depressed":"sorrow","mourning":"grief",
+ "angry":"anger","rage":"anger","irritated":"anger","hate":"hatred","resent":"hatred",
+ "greedy":"greed","rich":"money","wealth":"money","jealous":"jealousy","envious":"envy",
+ "lazy":"laziness","unmotivated":"motivation","stuck":"motivation","tired":"burnout",
+ "lonely":"loneliness","alone":"loneliness","isolated":"loneliness",
+ "tempted":"temptation","decide":"decision","choose":"choice","craving":"desire","addicted":"addiction",
+ "distracted":"distraction","focus":"focus","sleep":"sleep","dream":"dreams","meditate":"meditation",
+ "identity":"who am I","arrogant":"pride","proud":"pride","ego":"ego","egotistical":"pride","selfish":"ego","insecure":"insecurity","self":"who am I","purpose":"purpose","job":"work","career":"work",
+ "empty":"emptiness","inadequate":"inadequacy","insecure":"not enough","enough":"not enough",
+ "study":"study","learn":"learning","exam":"study"
+};
+function askSearch(q){
+  q = q.toLowerCase().trim(); if(!q) return [];
+  let terms = q.split(/[^a-z']+/).filter(w=>w.length>2);
+  terms = terms.concat(terms.map(t=>ASK_SYNONYMS[t]).filter(Boolean));
+  const scored = [];
+  for(const [id,v] of Object.entries(VERSES)){
+    let s = 0;
+    for(const tag of v.tags||[]){ for(const t of terms){ if(tag===t) s+=3; else if(tag.includes(t)||t.includes(tag)) s+=1; } if(q.includes(tag)) s+=2; }
+    if(s>0) scored.push([s,id]);
+  }
+  return scored.sort((a,b)=>b[0]-a[0]).slice(0,4).map(x=>x[1]);
+}
+let askQ = "";
+function vAsk(){
+  const res = askSearch(askQ);
+  const chips = ["I'm afraid of dying","I keep wanting more","I can't control my anger","Who am I really?","I'm grieving","I lack motivation","I feel I'm not enough","I'm too proud","What happens in deep sleep?"];
+  return `<h2>Ask the Upanishads</h2>
+  <p class="lede">Type a question or a feeling, and the app finds the verses that speak to it most directly. It works the same way as Ask the Gita and uses the same kind of tags, so the two apps can be linked later.</p>
+  <div class="ask"><input id="askbox" placeholder="e.g. I'm anxious about the future" value="${esc(askQ)}"><button class="btn" id="askgo">Ask</button></div>
+  <div class="chips">${chips.map(c=>`<button data-q="${esc(c)}">${esc(c)}</button>`).join("")}</div>
+  <div id="askres">${askQ? (res.length? res.map(verseHTML).join("") : `<p>No verse in this first version is tagged for that yet. Try different words, or one of the suggestions above. The library will grow as more Upanishads are added.</p>`) : ""}</div>`;
+}
+function wireAsk(){
+  const go = ()=>{ askQ = $("#askbox").value; render(); setTimeout(()=>{const b=$("#askbox"); if(b){b.focus(); b.setSelectionRange(b.value.length,b.value.length);}},0); };
+  $("#askgo").onclick = go;
+  $("#askbox").onkeydown = e=>{ if(e.key==="Enter") go(); };
+  document.querySelectorAll(".chips button").forEach(b=>b.onclick=()=>{ askQ=b.dataset.q; render(); });
+}
+
+function vGlossary(){
+  return `<h2>Glossary</h2><p class="lede">Key Sanskrit terms used across the app.</p>
+  <dl class="gl">${GLOSSARY.slice().sort((a,b)=>a[0].localeCompare(b[0])).map(g=>`<dt>${g[0]}<span class="deva">${g[1]}</span></dt><dd>${esc(g[2])}</dd>`).join("")}</dl>`;
+}
+function vSources(){
+  return `<h2>Sources</h2>
+  <p class="lede">Everything this app draws on, grouped by kind. Each entry notes where it is used.</p>
+  ${SOURCES.map(g=>`<h3>${esc(g.group)}</h3>${g.intro?`<p style="color:var(--muted)">${esc(g.intro)}</p>`:""}
+   <ul style="padding-left:20px">${g.items.map(it=>`<li style="margin-bottom:10px">${esc(it[0])}${it[2]?` <a href="${it[2]}" target="_blank" rel="noopener">Read online</a>`:""}${it[1]?`<br><span style="font-size:14px;color:var(--muted)">Used in: ${esc(it[1])}</span>`:""}</li>`).join("")}</ul>`).join("")}
+  <h3>What is not individually sourced</h3>
+  <p>The stories, key teachings and notes on each Upanishad are summaries written for this app from the texts themselves and from the commentarial traditions above. Short factual remarks, such as India's national motto coming from Mundaka 3.1.6, are general knowledge and are not tied to one source.</p>`;
+}
+function appStats(){
+  const v = Object.entries(VERSES);
+  const shanti = v.filter(([k])=>k.endsWith("shanti")).length;
+  const n = t => SCIENCE.filter(x=>x.tag===t).length;
+  return {verses:v.length, shanti, teaching:v.length-shanti,
+    readings:v.filter(([,x])=>x.readings).length, gita:v.filter(([,x])=>x.gita).length,
+    tagged:v.filter(([,x])=>x.tags&&x.tags.length).length,
+    g:n("g"), m:n("m"), x:n("x"),
+    sources:SOURCES.reduce((a,g)=>a+g.items.length,0)};
+}
+function vAbout(){
+  const st = appStats();
+  return `<h2>About this app</h2>
+  <div class="story" style="margin:14px 0 22px">
+    <p style="margin-top:0">I am a student of Advaita Vedanta, not a scholar or a teacher. I built this app as an expression of my love and reverence for the Lord, and for the Upanishads, the source from which the Bhagavad Gītā and the whole of Vedanta flow. Their questions are as old as the forest teachers who first asked them: what am I, what survives death, what is real? They belong to everyone, not to one time, place, or people.</p>
+    <p>The explanations follow the Advaita tradition as I have understood it from its teachers. Where the great schools of Vedanta read a verse differently, I have tried to present each one fairly, in the spirit of the Upanishads themselves, which teach through questions and dialogue. The English renderings, the modern examples and the comparisons with science are my own, and I have tried to show plainly where the texts end and my words begin. Whatever is true here belongs to the teaching. Any mistakes are mine, and I would be grateful to have them pointed out.</p>
+    <p style="margin-bottom:0"><b>Girish Shah</b><br><span style="font-family:var(--sans);font-size:14px;color:var(--muted)">November 23, 2026</span></p>
+  </div>
+  <h4>What is in this version</h4>
+  <ul><li>All ${UPANISHADS.length} principal Upanishads, each with its setting, its story, key teachings and key verses, and (for all but the Maitri) its peace invocation.</li>
+  <li>${st.verses} verses in Sanskrit, transliteration and English: ${st.teaching} teaching verses and ${st.shanti} peace invocations.</li>
+  <li>Three-school readings (Advaita, Vishishtadvaita, Dvaita) on the ${st.readings} verses where the schools most clearly differ, and Gita cross-references on ${st.gita} verses.</li>
+  <li>The four great sayings, with a three-school comparison of <i>tat tvam asi</i>.</li>
+  <li>${CONCEPTS.length} concept pages, from Atman and Brahman to the ego and maya; three have interactive diagrams (the four states, the chariot, the five sheaths).</li>
+  <li>The Science Bridge: ${SCIENCE.length} comparisons, each labelled as genuine dialogue (${st.g}), suggestive metaphor (${st.m}) or myth-check (${st.x}). Comparisons drawn from a single study, such as Jonathan Duquette's article on d'Espagnat and Vedanta, show where the two sides agree and differ and link to the source.</li>
+  <li>Ask the Upanishads: a question or feeling matched to ${st.tagged} tagged verses across all twelve texts.</li>
+  <li>Reference: a glossary of ${GLOSSARY.length} Sanskrit terms and a Sources page listing ${st.sources} works the app draws on.</li></ul>
+  <h4>How the content is organised</h4>
+  <p>Every verse is stored as one record: its Upanishad and reference, Sanskrit, transliteration, English, an explanatory note, optional readings by school, a Gita cross-reference, concept tags and emotion tags. This uses the same structure as the Ask the Gita app, so the two can later share one database and link to each other in both directions. For now the links run one way, from Upanishad verses to the Gita verses that echo them, such as Katha 1.2.18 and Gita 2.20.</p>
+  <h4>Translations and sources</h4>
+  <p>The English renderings are original to this app, written to stay close to the Sanskrit. Readers wanting full translations can consult public-domain editions such as Robert Hume's <i>The Thirteen Principal Upanishads</i> (1921) or Max Müller's <i>Sacred Books of the East</i> volumes. The school readings are short summaries of each tradition's position, not quotations from the commentaries. Every work used, with where it is used, is listed on the <a href="#sources">Sources</a> page.</p>
+  <h4>Version history</h4>
+  <ul><li><b>December 12, 2026.</b> Added the Science Bridge comparison \"Veiled reality\", based on Jonathan Duquette's 2011 article in <i>Zygon</i>; added the Sources page; added the concept page on the ego (ahamkara) with three new verses; refreshed this page and the home page.</li>
+  <li><b>November 23, 2026.</b> All twelve Upanishads completed; the concept pages on the two birds and maya and the comparison on prana and breathing added; the author's note added.</li>
+  <li><b>November 23, 2026.</b> First version: Isha, Katha and Mandukya, the great sayings, eight concept pages and the Science Bridge.</li></ul>
+  <h4>Possible next steps</h4>
+  <ul><li>Comparative pages: Atman compared with the Buddhist doctrine of no-self (anatta) and the Jain jiva.</li>
+  <li>More verses per text, especially from the Chandogya and Brihadaranyaka.</li>
+  <li>Audio recordings of the peace invocations, and a timeline of approximate dates.</li>
+  <li>Merging the verse data with the Ask the Gita app so the two can link both ways.</li></ul>
+  <div class="foot">Understanding the Upanishads · version 3 · last updated December 12, 2026</div>`;
+}
+
+/* ===================== ROUTER ===================== */
+function render(){
+  const h = (location.hash||"#home").slice(1);
+  const [a,b] = h.split("/");
+  let html, nav=a;
+  if(a==="library") html=vLibrary();
+  else if(a==="up"){ html=vUp(b); nav="library"; }
+  else if(a==="mv") html=vMV();
+  else if(a==="concepts") html=vConcepts();
+  else if(a==="c"){ html=vConcept(b); nav="concepts"; }
+  else if(a==="sci") html=vSci();
+  else if(a==="ask") html=vAsk();
+  else if(a==="glossary") html=vGlossary();
+  else if(a==="sources") html=vSources();
+  else if(a==="about") html=vAbout();
+  else { html=vHome(); nav="home"; }
+  renderNav(nav);
+  $("#view").innerHTML = html;
+  wireToggles(); wireInteractive();
+  if(a==="ask") wireAsk();
+}
+let lastHash = null;
+window.addEventListener("hashchange",()=>{ render(); window.scrollTo(0,0); });
+render();
+</script>
+</body>
+</html>
